@@ -1,0 +1,35 @@
+# Packaging outputs. The standalone game.html is part of the checkout.
+/dist/
+/1444-site.zip
+/comparison/
+
+# Operator notes and configuration of the live server
+/DEPLOY.md
+/deploy/caddy/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.ppk
+.ssh/
+id_rsa
+id_ed25519
+
+# Local game installation and input bitmap
+provinces.bmp
+
+# Development environment
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+*.log
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

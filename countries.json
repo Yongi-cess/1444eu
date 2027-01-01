@@ -1,0 +1,1346 @@
+{
+  "date": "1444-11-11",
+  "game": "EU4 v1.37.5.0 Inca (491d)",
+  "rules": {
+    "size_labels": {
+      "tiny": {
+        "ru": "Очень маленький",
+        "en": "Tiny"
+      },
+      "small": {
+        "ru": "Маленький",
+        "en": "Small"
+      },
+      "medium": {
+        "ru": "Средний",
+        "en": "Medium"
+      },
+      "large": {
+        "ru": "Большой",
+        "en": "Large"
+      },
+      "huge": {
+        "ru": "Огромный",
+        "en": "Huge"
+      }
+    },
+    "size_max_px": [
+      173,
+      473,
+      1381,
+      4859
+    ],
+    "percentiles": [
+      10,
+      33,
+      67,
+      90
+    ],
+    "proximity_range_km": 41000,
+    "earth_radius_km": 6371.0088,
+    "distance_method": "mercator",
+    "central_meridian_deg": 0,
+    "wrap_longitude": false,
+    "distance_units": "km at equatorial scale",
+    "neighbor_method": "nearest capitals by straight-line distance on the same map"
+  },
+  "countries": [
+    {
+      "tag": "POR",
+      "names": {
+        "ru": "Португалия",
+        "en": "Portugal"
+      },
+      "aliases": [
+        "Королевство Португалия",
+        "Kingdom of Portugal"
+      ],
+      "capital": {
+        "province_id": 227,
+        "game_name": "Lisboa",
+        "names": {
+          "ru": "Лиссабон",
+          "en": "Lisbon"
+        },
+        "lat": 38.72509,
+        "lon": -9.1498,
+        "place": "Lisbon",
+        "source": "https://www.geonames.org/2267057"
+      },
+      "svg": "silhouettes/POR.svg",
+      "provinces": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        367,
+        368,
+        1751,
+        1851,
+        4150,
+        4556,
+        4787
+      ],
+      "area_px": 2966,
+      "size": "large",
+      "letters": {
+        "ru": {
+          "length": 10,
+          "initial": "П"
+        },
+        "en": {
+          "length": 8,
+          "initial": "P"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "CAS",
+          "km": 593,
+          "names": {
+            "ru": "Кастилия",
+            "en": "Castile"
+          }
+        },
+        {
+          "tag": "GRA",
+          "km": 653,
+          "names": {
+            "ru": "Гранада",
+            "en": "Granada"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "CAS": {
+          "km": 593,
+          "direction": "W",
+          "proximity": 99
+        },
+        "MOS": {
+          "km": 5917,
+          "direction": "SW",
+          "proximity": 86
+        },
+        "TUR": {
+          "km": 3994,
+          "direction": "W",
+          "proximity": 90
+        },
+        "BYZ": {
+          "km": 4253,
+          "direction": "W",
+          "proximity": 90
+        },
+        "VEN": {
+          "km": 2592,
+          "direction": "SW",
+          "proximity": 94
+        },
+        "GEN": {
+          "km": 2182,
+          "direction": "SW",
+          "proximity": 95
+        },
+        "CYP": {
+          "km": 4752,
+          "direction": "W",
+          "proximity": 88
+        },
+        "ULM": {
+          "km": 2598,
+          "direction": "SW",
+          "proximity": 94
+        },
+        "RYU": {
+          "km": 15309,
+          "direction": "W",
+          "proximity": 63
+        }
+      }
+    },
+    {
+      "tag": "CAS",
+      "names": {
+        "ru": "Кастилия",
+        "en": "Castile"
+      },
+      "aliases": [
+        "Кастильская корона",
+        "Castilla",
+        "Crown of Castile"
+      ],
+      "capital": {
+        "province_id": 219,
+        "game_name": "Toledo",
+        "names": {
+          "ru": "Толедо",
+          "en": "Toledo"
+        },
+        "lat": 39.8581,
+        "lon": -4.02263,
+        "place": "Toledo",
+        "source": "https://www.geonames.org/2510409"
+      },
+      "svg": "silhouettes/CAS.svg",
+      "provinces": [
+        206,
+        207,
+        208,
+        209,
+        215,
+        216,
+        217,
+        218,
+        219,
+        221,
+        224,
+        225,
+        366,
+        1745,
+        1746,
+        1747,
+        1748,
+        1749,
+        2751,
+        2754,
+        2755,
+        2989,
+        4547,
+        4548,
+        4551,
+        4552,
+        4553,
+        4554,
+        4555,
+        4558,
+        4565,
+        4788,
+        4789
+      ],
+      "area_px": 10974,
+      "size": "huge",
+      "letters": {
+        "ru": {
+          "length": 8,
+          "initial": "К"
+        },
+        "en": {
+          "length": 7,
+          "initial": "C"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "GRA",
+          "km": 382,
+          "names": {
+            "ru": "Гранада",
+            "en": "Granada"
+          }
+        },
+        {
+          "tag": "NAV",
+          "km": 512,
+          "names": {
+            "ru": "Наварра",
+            "en": "Navarra"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 593,
+          "direction": "E",
+          "proximity": 99
+        },
+        "CAS": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "MOS": {
+          "km": 5340,
+          "direction": "SW",
+          "proximity": 87
+        },
+        "TUR": {
+          "km": 3411,
+          "direction": "W",
+          "proximity": 92
+        },
+        "BYZ": {
+          "km": 3673,
+          "direction": "W",
+          "proximity": 91
+        },
+        "VEN": {
+          "km": 2005,
+          "direction": "SW",
+          "proximity": 95
+        },
+        "GEN": {
+          "km": 1595,
+          "direction": "SW",
+          "proximity": 96
+        },
+        "CYP": {
+          "km": 4208,
+          "direction": "W",
+          "proximity": 90
+        },
+        "ULM": {
+          "km": 2046,
+          "direction": "SW",
+          "proximity": 95
+        },
+        "RYU": {
+          "km": 14761,
+          "direction": "W",
+          "proximity": 64
+        }
+      }
+    },
+    {
+      "tag": "MOS",
+      "names": {
+        "ru": "Московия",
+        "en": "Muscovy"
+      },
+      "aliases": [
+        "Москва",
+        "Московское княжество",
+        "Великое княжество Московское",
+        "Moscow",
+        "Muscowy"
+      ],
+      "capital": {
+        "province_id": 295,
+        "game_name": "Moskva",
+        "names": {
+          "ru": "Москва",
+          "en": "Moscow"
+        },
+        "lat": 55.75204,
+        "lon": 37.61781,
+        "place": "Moscow",
+        "source": "https://www.geonames.org/524901"
+      },
+      "svg": "silhouettes/MOS.svg",
+      "provinces": [
+        295,
+        296,
+        306,
+        307,
+        314,
+        1079,
+        1083,
+        1752,
+        1753,
+        1754,
+        1755,
+        1778,
+        1956,
+        1957,
+        2423,
+        4117,
+        4251,
+        4252,
+        4253,
+        4254,
+        4262,
+        4263
+      ],
+      "area_px": 29132,
+      "size": "huge",
+      "letters": {
+        "ru": {
+          "length": 8,
+          "initial": "М"
+        },
+        "en": {
+          "length": 7,
+          "initial": "M"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "TVE",
+          "km": 293,
+          "names": {
+            "ru": "Тверь",
+            "en": "Tver"
+          }
+        },
+        {
+          "tag": "RYA",
+          "km": 319,
+          "names": {
+            "ru": "Рязань",
+            "en": "Ryazan"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 5917,
+          "direction": "NE",
+          "proximity": 86
+        },
+        "CAS": {
+          "km": 5340,
+          "direction": "NE",
+          "proximity": 87
+        },
+        "MOS": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "TUR": {
+          "km": 2691,
+          "direction": "NE",
+          "proximity": 93
+        },
+        "BYZ": {
+          "km": 2672,
+          "direction": "N",
+          "proximity": 93
+        },
+        "VEN": {
+          "km": 3347,
+          "direction": "NE",
+          "proximity": 92
+        },
+        "GEN": {
+          "km": 3752,
+          "direction": "NE",
+          "proximity": 91
+        },
+        "CYP": {
+          "km": 3352,
+          "direction": "N",
+          "proximity": 92
+        },
+        "ULM": {
+          "km": 3349,
+          "direction": "NE",
+          "proximity": 92
+        },
+        "RYU": {
+          "km": 10974,
+          "direction": "NW",
+          "proximity": 73
+        }
+      }
+    },
+    {
+      "tag": "TUR",
+      "names": {
+        "ru": "Османы",
+        "en": "Ottomans"
+      },
+      "aliases": [
+        "Османская империя",
+        "Турция",
+        "Ottoman Empire",
+        "The Ottomans",
+        "Turkey"
+      ],
+      "capital": {
+        "province_id": 149,
+        "game_name": "Edirne",
+        "names": {
+          "ru": "Эдирне",
+          "en": "Edirne"
+        },
+        "lat": 41.67719,
+        "lon": 26.55597,
+        "place": "Edirne",
+        "source": "https://www.geonames.org/747712"
+      },
+      "svg": "silhouettes/TUR.svg",
+      "provinces": [
+        143,
+        144,
+        147,
+        148,
+        149,
+        150,
+        159,
+        316,
+        317,
+        318,
+        319,
+        322,
+        326,
+        329,
+        1765,
+        1846,
+        1848,
+        1853,
+        2296,
+        2297,
+        2298,
+        2299,
+        2300,
+        2304,
+        2746,
+        2750,
+        3001,
+        4308,
+        4309,
+        4311,
+        4312,
+        4313,
+        4314,
+        4315,
+        4702,
+        4703,
+        4704,
+        4705,
+        4706,
+        4779,
+        4780
+      ],
+      "area_px": 17738,
+      "size": "huge",
+      "letters": {
+        "ru": {
+          "length": 6,
+          "initial": "О"
+        },
+        "en": {
+          "length": 8,
+          "initial": "O"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "BYZ",
+          "km": 287,
+          "names": {
+            "ru": "Византия",
+            "en": "Byzantium"
+          }
+        },
+        {
+          "tag": "WAL",
+          "km": 511,
+          "names": {
+            "ru": "Валахия",
+            "en": "Wallachia"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 3994,
+          "direction": "E",
+          "proximity": 90
+        },
+        "CAS": {
+          "km": 3411,
+          "direction": "E",
+          "proximity": 92
+        },
+        "MOS": {
+          "km": 2691,
+          "direction": "SW",
+          "proximity": 93
+        },
+        "TUR": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "BYZ": {
+          "km": 287,
+          "direction": "W",
+          "proximity": 99
+        },
+        "VEN": {
+          "km": 1684,
+          "direction": "E",
+          "proximity": 96
+        },
+        "GEN": {
+          "km": 2002,
+          "direction": "E",
+          "proximity": 95
+        },
+        "CYP": {
+          "km": 1194,
+          "direction": "NW",
+          "proximity": 97
+        },
+        "ULM": {
+          "km": 2125,
+          "direction": "SE",
+          "proximity": 95
+        },
+        "RYU": {
+          "km": 11440,
+          "direction": "W",
+          "proximity": 72
+        }
+      }
+    },
+    {
+      "tag": "BYZ",
+      "names": {
+        "ru": "Византия",
+        "en": "Byzantium"
+      },
+      "aliases": [
+        "Византийская империя",
+        "Восточная Римская империя",
+        "Byzantine Empire",
+        "Eastern Roman Empire"
+      ],
+      "capital": {
+        "province_id": 151,
+        "game_name": "Constantinople",
+        "names": {
+          "ru": "Константинополь",
+          "en": "Constantinople"
+        },
+        "lat": 41.00397,
+        "lon": 28.97884,
+        "place": "Sultanahmet",
+        "source": "https://www.geonames.org/6944973"
+      },
+      "svg": "silhouettes/BYZ.svg",
+      "provinces": [
+        145,
+        151,
+        1764,
+        1773,
+        4701
+      ],
+      "area_px": 1260,
+      "size": "medium",
+      "letters": {
+        "ru": {
+          "length": 8,
+          "initial": "В"
+        },
+        "en": {
+          "length": 9,
+          "initial": "B"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "TUR",
+          "km": 287,
+          "names": {
+            "ru": "Османы",
+            "en": "Ottomans"
+          }
+        },
+        {
+          "tag": "KNI",
+          "km": 657,
+          "names": {
+            "ru": "Госпитальеры",
+            "en": "The Knights"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 4253,
+          "direction": "E",
+          "proximity": 90
+        },
+        "CAS": {
+          "km": 3673,
+          "direction": "E",
+          "proximity": 91
+        },
+        "MOS": {
+          "km": 2672,
+          "direction": "S",
+          "proximity": 93
+        },
+        "TUR": {
+          "km": 287,
+          "direction": "E",
+          "proximity": 99
+        },
+        "BYZ": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "VEN": {
+          "km": 1971,
+          "direction": "E",
+          "proximity": 95
+        },
+        "GEN": {
+          "km": 2286,
+          "direction": "E",
+          "proximity": 94
+        },
+        "CYP": {
+          "km": 957,
+          "direction": "NW",
+          "proximity": 98
+        },
+        "ULM": {
+          "km": 2409,
+          "direction": "SE",
+          "proximity": 94
+        },
+        "RYU": {
+          "km": 11157,
+          "direction": "W",
+          "proximity": 73
+        }
+      }
+    },
+    {
+      "tag": "VEN",
+      "names": {
+        "ru": "Венеция",
+        "en": "Venice"
+      },
+      "aliases": [
+        "Венецианская республика",
+        "Republic of Venice",
+        "Venezia"
+      ],
+      "capital": {
+        "province_id": 112,
+        "game_name": "Venezia",
+        "names": {
+          "ru": "Венеция",
+          "en": "Venice"
+        },
+        "lat": 45.43713,
+        "lon": 12.33265,
+        "place": "Venice",
+        "source": "https://www.geonames.org/3164603"
+      },
+      "svg": "silhouettes/VEN.svg",
+      "provinces": [
+        107,
+        108,
+        111,
+        112,
+        114,
+        130,
+        136,
+        142,
+        163,
+        1774,
+        3003,
+        4174,
+        4729,
+        4739,
+        4753,
+        4754
+      ],
+      "area_px": 2417,
+      "size": "large",
+      "letters": {
+        "ru": {
+          "length": 7,
+          "initial": "В"
+        },
+        "en": {
+          "length": 6,
+          "initial": "V"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "FER",
+          "km": 123,
+          "names": {
+            "ru": "Феррара",
+            "en": "Ferrara"
+          }
+        },
+        {
+          "tag": "TNT",
+          "km": 168,
+          "names": {
+            "ru": "Трент",
+            "en": "Trent"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 2592,
+          "direction": "NE",
+          "proximity": 94
+        },
+        "CAS": {
+          "km": 2005,
+          "direction": "NE",
+          "proximity": 95
+        },
+        "MOS": {
+          "km": 3347,
+          "direction": "SW",
+          "proximity": 92
+        },
+        "TUR": {
+          "km": 1684,
+          "direction": "W",
+          "proximity": 96
+        },
+        "BYZ": {
+          "km": 1971,
+          "direction": "W",
+          "proximity": 95
+        },
+        "VEN": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "GEN": {
+          "km": 410,
+          "direction": "NE",
+          "proximity": 99
+        },
+        "CYP": {
+          "km": 2778,
+          "direction": "NW",
+          "proximity": 93
+        },
+        "ULM": {
+          "km": 548,
+          "direction": "SE",
+          "proximity": 99
+        },
+        "RYU": {
+          "km": 13104,
+          "direction": "W",
+          "proximity": 68
+        }
+      }
+    },
+    {
+      "tag": "GEN",
+      "names": {
+        "ru": "Генуя",
+        "en": "Genoa"
+      },
+      "aliases": [
+        "Генуэзская республика",
+        "Republic of Genoa",
+        "Genova"
+      ],
+      "capital": {
+        "province_id": 101,
+        "game_name": "Genova",
+        "names": {
+          "ru": "Генуя",
+          "en": "Genoa"
+        },
+        "lat": 44.40478,
+        "lon": 8.94439,
+        "place": "Genoa",
+        "source": "https://www.geonames.org/3176219"
+      },
+      "svg": "silhouettes/GEN.svg",
+      "provinces": [
+        101,
+        285,
+        286,
+        1247,
+        2348,
+        2447,
+        2992,
+        4700
+      ],
+      "area_px": 1495,
+      "size": "large",
+      "letters": {
+        "ru": {
+          "length": 5,
+          "initial": "Г"
+        },
+        "en": {
+          "length": 5,
+          "initial": "G"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "MFA",
+          "km": 127,
+          "names": {
+            "ru": "Монферрат",
+            "en": "Montferrat"
+          }
+        },
+        {
+          "tag": "SZO",
+          "km": 166,
+          "names": {
+            "ru": "Салуццо",
+            "en": "Saluzzo"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 2182,
+          "direction": "NE",
+          "proximity": 95
+        },
+        "CAS": {
+          "km": 1595,
+          "direction": "NE",
+          "proximity": 96
+        },
+        "MOS": {
+          "km": 3752,
+          "direction": "SW",
+          "proximity": 91
+        },
+        "TUR": {
+          "km": 2002,
+          "direction": "W",
+          "proximity": 95
+        },
+        "BYZ": {
+          "km": 2286,
+          "direction": "W",
+          "proximity": 94
+        },
+        "VEN": {
+          "km": 410,
+          "direction": "SW",
+          "proximity": 99
+        },
+        "GEN": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "CYP": {
+          "km": 3027,
+          "direction": "NW",
+          "proximity": 93
+        },
+        "ULM": {
+          "km": 655,
+          "direction": "S",
+          "proximity": 98
+        },
+        "RYU": {
+          "km": 13442,
+          "direction": "W",
+          "proximity": 67
+        }
+      }
+    },
+    {
+      "tag": "CYP",
+      "names": {
+        "ru": "Кипр",
+        "en": "Cyprus"
+      },
+      "aliases": [
+        "Кипрское королевство",
+        "Kingdom of Cyprus"
+      ],
+      "capital": {
+        "province_id": 321,
+        "game_name": "Nicosia",
+        "names": {
+          "ru": "Никосия",
+          "en": "Nicosia"
+        },
+        "lat": 35.17284,
+        "lon": 33.35397,
+        "place": "Nicosia",
+        "source": "https://www.geonames.org/146268"
+      },
+      "svg": "silhouettes/CYP.svg",
+      "provinces": [
+        321
+      ],
+      "area_px": 282,
+      "size": "small",
+      "letters": {
+        "ru": {
+          "length": 4,
+          "initial": "К"
+        },
+        "en": {
+          "length": 6,
+          "initial": "C"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "KAR",
+          "km": 277,
+          "names": {
+            "ru": "Караман",
+            "en": "Karaman"
+          }
+        },
+        {
+          "tag": "RAM",
+          "km": 332,
+          "names": {
+            "ru": "Рамазан",
+            "en": "Ramazan"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 4752,
+          "direction": "E",
+          "proximity": 88
+        },
+        "CAS": {
+          "km": 4208,
+          "direction": "E",
+          "proximity": 90
+        },
+        "MOS": {
+          "km": 3352,
+          "direction": "S",
+          "proximity": 92
+        },
+        "TUR": {
+          "km": 1194,
+          "direction": "SE",
+          "proximity": 97
+        },
+        "BYZ": {
+          "km": 957,
+          "direction": "SE",
+          "proximity": 98
+        },
+        "VEN": {
+          "km": 2778,
+          "direction": "SE",
+          "proximity": 93
+        },
+        "GEN": {
+          "km": 3027,
+          "direction": "SE",
+          "proximity": 93
+        },
+        "CYP": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "ULM": {
+          "km": 3269,
+          "direction": "SE",
+          "proximity": 92
+        },
+        "RYU": {
+          "km": 10557,
+          "direction": "W",
+          "proximity": 74
+        }
+      }
+    },
+    {
+      "tag": "ULM",
+      "names": {
+        "ru": "Ульм",
+        "en": "Ulm"
+      },
+      "aliases": [
+        "Вольный город Ульм",
+        "Free City of Ulm"
+      ],
+      "capital": {
+        "province_id": 1872,
+        "game_name": "Ulm",
+        "names": {
+          "ru": "Ульм",
+          "en": "Ulm"
+        },
+        "lat": 48.39841,
+        "lon": 9.99155,
+        "place": "Ulm",
+        "source": "https://www.geonames.org/2820256"
+      },
+      "svg": "silhouettes/ULM.svg",
+      "provinces": [
+        1872
+      ],
+      "area_px": 111,
+      "size": "tiny",
+      "letters": {
+        "ru": {
+          "length": 4,
+          "initial": "У"
+        },
+        "en": {
+          "length": 3,
+          "initial": "U"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "MEM",
+          "km": 72,
+          "names": {
+            "ru": "Мемминген",
+            "en": "Memmingen"
+          }
+        },
+        {
+          "tag": "AUG",
+          "km": 101,
+          "names": {
+            "ru": "Аугсбург",
+            "en": "Augsburg"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 2598,
+          "direction": "NE",
+          "proximity": 94
+        },
+        "CAS": {
+          "km": 2046,
+          "direction": "NE",
+          "proximity": 95
+        },
+        "MOS": {
+          "km": 3349,
+          "direction": "SW",
+          "proximity": 92
+        },
+        "TUR": {
+          "km": 2125,
+          "direction": "NW",
+          "proximity": 95
+        },
+        "BYZ": {
+          "km": 2409,
+          "direction": "NW",
+          "proximity": 94
+        },
+        "VEN": {
+          "km": 548,
+          "direction": "NW",
+          "proximity": 99
+        },
+        "GEN": {
+          "km": 655,
+          "direction": "N",
+          "proximity": 98
+        },
+        "CYP": {
+          "km": 3269,
+          "direction": "NW",
+          "proximity": 92
+        },
+        "ULM": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        },
+        "RYU": {
+          "km": 13463,
+          "direction": "W",
+          "proximity": 67
+        }
+      }
+    },
+    {
+      "tag": "RYU",
+      "names": {
+        "ru": "Рюкю",
+        "en": "Ryukyu"
+      },
+      "aliases": [
+        "Рю-кю",
+        "Королевство Рюкю",
+        "Ryūkyū",
+        "Ryukyu Kingdom"
+      ],
+      "capital": {
+        "province_id": 1015,
+        "game_name": "Shuri",
+        "names": {
+          "ru": "Сюри",
+          "en": "Shuri"
+        },
+        "lat": 26.21703,
+        "lon": 127.71948,
+        "place": "Shuri Castle",
+        "source": "https://commons.wikimedia.org/wiki/Category:Shuri_Castle"
+      },
+      "svg": "silhouettes/RYU.svg",
+      "provinces": [
+        1015
+      ],
+      "area_px": 82,
+      "size": "tiny",
+      "letters": {
+        "ru": {
+          "length": 4,
+          "initial": "Р"
+        },
+        "en": {
+          "length": 6,
+          "initial": "R"
+        }
+      },
+      "neighbors": [
+        {
+          "tag": "SMZ",
+          "km": 749,
+          "names": {
+            "ru": "Симадзу",
+            "en": "Shimazu"
+          }
+        },
+        {
+          "tag": "ITO",
+          "km": 798,
+          "names": {
+            "ru": "Ито",
+            "en": "Ito"
+          }
+        }
+      ],
+      "from_guesses": {
+        "POR": {
+          "km": 15309,
+          "direction": "E",
+          "proximity": 63
+        },
+        "CAS": {
+          "km": 14761,
+          "direction": "E",
+          "proximity": 64
+        },
+        "MOS": {
+          "km": 10974,
+          "direction": "SE",
+          "proximity": 73
+        },
+        "TUR": {
+          "km": 11440,
+          "direction": "E",
+          "proximity": 72
+        },
+        "BYZ": {
+          "km": 11157,
+          "direction": "E",
+          "proximity": 73
+        },
+        "VEN": {
+          "km": 13104,
+          "direction": "E",
+          "proximity": 68
+        },
+        "GEN": {
+          "km": 13442,
+          "direction": "E",
+          "proximity": 67
+        },
+        "CYP": {
+          "km": 10557,
+          "direction": "E",
+          "proximity": 74
+        },
+        "ULM": {
+          "km": 13463,
+          "direction": "E",
+          "proximity": 67
+        },
+        "RYU": {
+          "km": 0,
+          "direction": null,
+          "proximity": 100
+        }
+      }
+    }
+  ],
+  "search_index": {
+    "por": "POR",
+    "португалия": "POR",
+    "portugal": "POR",
+    "королевствопортугалия": "POR",
+    "kingdomofportugal": "POR",
+    "cas": "CAS",
+    "кастилия": "CAS",
+    "castile": "CAS",
+    "кастильскаякорона": "CAS",
+    "castilla": "CAS",
+    "crownofcastile": "CAS",
+    "mos": "MOS",
+    "московия": "MOS",
+    "muscovy": "MOS",
+    "москва": "MOS",
+    "московскоекняжество": "MOS",
+    "великоекняжествомосковское": "MOS",
+    "moscow": "MOS",
+    "muscowy": "MOS",
+    "tur": "TUR",
+    "османы": "TUR",
+    "ottomans": "TUR",
+    "османскаяимперия": "TUR",
+    "турция": "TUR",
+    "ottomanempire": "TUR",
+    "theottomans": "TUR",
+    "turkey": "TUR",
+    "byz": "BYZ",
+    "византия": "BYZ",
+    "byzantium": "BYZ",
+    "византийскаяимперия": "BYZ",
+    "восточнаяримскаяимперия": "BYZ",
+    "byzantineempire": "BYZ",
+    "easternromanempire": "BYZ",
+    "ven": "VEN",
+    "венеция": "VEN",
+    "venice": "VEN",
+    "венецианскаяреспублика": "VEN",
+    "republicofvenice": "VEN",
+    "venezia": "VEN",
+    "gen": "GEN",
+    "генуя": "GEN",
+    "genoa": "GEN",
+    "генуэзскаяреспублика": "GEN",
+    "republicofgenoa": "GEN",
+    "genova": "GEN",
+    "cyp": "CYP",
+    "кипр": "CYP",
+    "cyprus": "CYP",
+    "кипрскоекоролевство": "CYP",
+    "kingdomofcyprus": "CYP",
+    "ulm": "ULM",
+    "ульм": "ULM",
+    "вольныйгородульм": "ULM",
+    "freecityofulm": "ULM",
+    "ryu": "RYU",
+    "рюкю": "RYU",
+    "ryukyu": "RYU",
+    "королевстворюкю": "RYU",
+    "ryukyukingdom": "RYU"
+  },
+  "credits": "GeoNames (CC BY 4.0), see data/locations.csv"
+}

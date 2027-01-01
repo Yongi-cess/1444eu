@@ -1,0 +1,88 @@
+tag,province,place,lat,lon,source
+ADA,1211,Harar,9.31387,42.11815,https://www.geonames.org/335035
+AKK,418,Diyarbakir,37.91363,40.21721,https://www.geonames.org/316541
+ALB,4175,Lezhe,41.78361,19.64361,https://www.geonames.org/3184935
+AMG,175,Auch,43.64561,0.58856,https://www.geonames.org/3036281
+ANS,71,Ansbach,49.30481,10.5931,https://www.geonames.org/2955936
+ARA,213,Barcelona,41.38879,2.15899,https://www.geonames.org/3128760
+ATH,146,Athens,37.98376,23.72784,https://www.geonames.org/264371
+AUG,1868,Augsburg,48.37154,10.89851,https://www.geonames.org/2954172
+BAD,4714,Baden-Baden,48.7606,8.23975,https://www.geonames.org/2953504
+BLG,4730,Bologna,44.49381,11.33875,https://www.geonames.org/3181928
+BLO,312,Belozersk,60.0288,37.8084,https://www.geonames.org/577711
+BRS,4811,Barus,2.0106,98.3982,https://www.geonames.org/1215468
+BYZ,151,Sultanahmet,41.00397,28.97884,https://www.geonames.org/6944973
+CAS,219,Toledo,39.8581,-4.02263,https://www.geonames.org/2510409
+CND,328,Sinop,42.02683,35.16253,https://www.geonames.org/739600
+CYP,321,Nicosia,35.17284,33.35397,https://www.geonames.org/146268
+DLI,618,Pekanbaru,0.51667,101.44167,https://www.geonames.org/1631761
+DUL,332,Kahramanmaras,37.5847,36.92641,https://www.geonames.org/310859
+EPI,4699,Arta,39.16014,20.98561,https://www.geonames.org/264559
+FAD,405,Tadmur,34.5624,38.28402,https://www.geonames.org/163808
+FEO,2410,Mangup,44.59306,33.80139,https://www.wikidata.org/wiki/Q988400
+FER,113,Ferrara,44.83804,11.62057,https://www.geonames.org/3177090
+FOI,176,Pau,43.31117,-0.35583,https://www.geonames.org/2988358
+GEN,101,Genoa,44.40478,8.94439,https://www.geonames.org/3176219
+GRA,223,Granada,37.18817,-3.60667,https://www.geonames.org/2517117
+ING,2955,Ingolstadt,48.76508,11.42372,https://www.geonames.org/2895992
+ITO,4180,Obi Castle,31.6288,131.3499,https://www.japancastle.jp/2015/08/Obi-castle.html
+JMB,2677,Jambi City,-1.6,103.61667,https://www.geonames.org/1642858
+KAR,324,Karaman,37.18111,33.215,https://www.geonames.org/309527
+KED,2394,Alor Setar,6.12104,100.36014,https://www.geonames.org/1736309
+KEL,599,Kota Bharu,6.12361,102.24333,https://www.geonames.org/1736376
+KKC,4181,Kumamoto,32.80589,130.69181,https://www.geonames.org/1858421
+KNI,320,Rhodes,36.43556,28.22199,https://www.geonames.org/400666
+KNO,4186,Matsuyama,33.83916,132.76574,https://www.geonames.org/1926099
+KNZ,4712,Konstanz,47.66033,9.17582,https://www.geonames.org/2885679
+LAN,116,Florence,43.77925,11.24626,https://www.geonames.org/3176959
+LIT,272,Vilnius,54.68916,25.2798,https://www.geonames.org/593116
+LUC,2980,Lucca,43.84369,10.50447,https://www.geonames.org/3174530
+MAM,361,Cairo,30.06263,31.24967,https://www.geonames.org/360630
+MAN,109,Mantua,45.16031,10.79784,https://www.geonames.org/3174051
+MBZ,4710,Bregenz,47.50311,9.7471,https://www.geonames.org/2781503
+MEM,68,Memmingen,47.98372,10.18527,https://www.geonames.org/2871992
+MFA,2981,Casale Monferrato,45.13338,8.4525,https://www.geonames.org/3180208
+MLC,596,Malacca,2.196,102.2405,https://www.geonames.org/1734759
+MLO,104,Milan,45.46427,9.18951,https://www.geonames.org/3173435
+MOL,268,Suceava,47.63333,26.25,https://www.geonames.org/665850
+MOR,343,Fes,34.03313,-5.00028,https://www.geonames.org/2548885
+MOS,295,Moscow,55.75204,37.61781,https://www.geonames.org/524901
+MRK,344,Marrakesh,31.63416,-7.99994,https://www.geonames.org/2542997
+NAV,210,Pamplona,42.81687,-1.64323,https://www.geonames.org/3114472
+NAX,164,Naxos,37.10556,25.37639,https://www.geonames.org/256632
+NOV,310,Velikiy Novgorod,58.52131,31.27104,https://www.geonames.org/519336
+OKA,4116,Odoyev,53.93567,36.68821,https://www.geonames.org/516197
+OTM,1014,Oita,33.23333,131.6,https://www.geonames.org/1854487
+OUC,1017,Yamaguchi,34.18333,131.46667,https://www.geonames.org/1848689
+PAH,598,Pekan,3.4836,103.3996,https://www.geonames.org/1734971
+PAL,77,Heidelberg,49.40768,8.69079,https://www.geonames.org/2907911
+PAT,594,Pattani,6.86814,101.25009,https://www.geonames.org/1607978
+PGR,2681,Batusangkar,-0.4606,100.6107,https://www.geonames.org/1649575
+POR,227,Lisbon,38.72509,-9.1498,https://www.geonames.org/2267057
+PSK,274,Pskov,57.81922,28.33181,https://www.geonames.org/504341
+RAM,327,Adana,36.98615,35.32531,https://www.geonames.org/325363
+ROT,4715,Rothenburg ob der Tauber,49.37885,10.18711,https://www.geonames.org/2844056
+RSO,4147,Rostov Veliky,57.19081,39.41307,https://www.geonames.org/501183
+RYA,301,Ryazan',54.62696,39.70415,https://www.geonames.org/500096
+RYU,1015,Shuri Castle,26.21703,127.71948,https://commons.wikimedia.org/wiki/Category:Shuri_Castle
+SAK,620,Siak Sri Indrapura,0.79317,102.0511,https://www.geonames.org/1627342
+SER,4176,Krusevac,43.58,21.33389,https://www.geonames.org/788975
+SHN,4182,Nagasaki,32.75,129.88333,https://www.geonames.org/1856177
+SIE,117,Siena,43.31822,11.33064,https://www.geonames.org/3166548
+SMZ,1012,Kagoshima,31.56667,130.55,https://www.geonames.org/1860827
+SOO,4651,Izuhara,34.195,129.29,https://www.wikidata.org/wiki/Q11410122
+SOS,348,Taroudant,30.47028,-8.87695,https://www.geonames.org/2529649
+SYR,382,Damascus,33.5102,36.29128,https://www.geonames.org/170654
+SZO,4727,Saluzzo,44.64671,7.49309,https://www.geonames.org/3168609
+TFL,346,Recani,31.28318,-4.26565,https://www.geonames.org/2538027
+TLC,336,Tlemcen,34.87833,-1.315,https://www.geonames.org/2475687
+TNT,110,Trento,46.06787,11.12108,https://www.geonames.org/3165243
+TTL,1873,Chur,46.84986,9.53287,https://www.geonames.org/2661169
+TUR,149,Edirne,41.67719,26.55597,https://www.geonames.org/747712
+TVE,294,Tver,56.85836,35.90057,https://www.geonames.org/480060
+ULM,1872,Ulm,48.39841,9.99155,https://www.geonames.org/2820256
+URB,2977,Urbino,43.72621,12.63633,https://www.geonames.org/3165035
+VEN,112,Venice,45.43713,12.33265,https://www.geonames.org/3164603
+WAL,161,Targoviste,44.92543,25.4567,https://www.geonames.org/665024
+WUR,70,Stuttgart,48.78232,9.17702,https://www.geonames.org/2825297
+YAR,308,Yaroslavl,57.62987,39.87368,https://www.geonames.org/468902

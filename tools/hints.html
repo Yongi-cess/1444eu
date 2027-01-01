@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1444 · База подсказок</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e151d;--panel:#17222e;--gold:#e4c185;--ink:#f6f0df;--line:#34404d;--muted:#a9b5c1;--serif:Georgia,'Times New Roman',serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 'Segoe UI',system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+.wrap{width:min(92%,1400px);margin:auto}
+header{border-bottom:1px solid #e4c18540}
+nav,.switch,.intro,.guess,.intro>div,.cell,.brand{display:flex;align-items:center}
+nav,.intro{justify-content:space-between;gap:20px}
+nav{height:72px}
+.brand{gap:20px}
+.brand b{font:600 32px var(--serif);font-variant-numeric:lining-nums;color:var(--gold);border-right:1px solid var(--line);padding-right:20px}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--gold)}
+.switch{padding:3px;gap:3px;border:1px solid var(--line);border-radius:8px}
+button,select{cursor:pointer;color:inherit;font:inherit;background:transparent;border:none}
+button{border-radius:5px;padding:6px 13px;font-size:13px;font-weight:600}
+button[aria-pressed=true]{color:var(--gold);background:#e4c1851c}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.intro{padding:25px 0 22px}
+h1{font:normal clamp(32px,3vw,48px)/1.12 var(--serif);margin:0;letter-spacing:-.03em}
+.guess{gap:15px;color:var(--muted)}
+select{padding:10px 15px;border-radius:8px;border:1px solid #897653;color:var(--gold);background:var(--panel);min-width:190px;font-weight:600}
+.frame{background:var(--panel);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+table{width:100%;border-spacing:0;text-align:left}
+th,td{padding:9px 14px;border-bottom:1px solid #ffffff13;vertical-align:middle}
+th{font-size:13px;font-weight:500;white-space:nowrap;color:var(--muted);background:#131e29;padding-block:14px}
+th span{color:var(--gold);margin-right:6px;display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #e4c18555;border-radius:50%;font:11px 'Segoe UI',sans-serif}
+td{font-size:15px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#ffffff05}
+tr.match{background:#6dc9a110}
+tr.match:hover{background:#6dc9a119}
+td:nth-child(3),th:nth-child(3),td:nth-child(5),th:nth-child(5),td:nth-child(7),th:nth-child(7){text-align:center}
+td:nth-child(6),th:nth-child(6){border-left:1px solid var(--line);text-align:right}
+td:nth-child(6),td:nth-child(8){white-space:nowrap;font-weight:500}
+td:last-child,th:last-child{text-align:right;padding-right:24px}
+td:nth-child(5){color:var(--gold);font:20px var(--serif)}
+.cell{gap:14px}.cell svg{width:49px;height:34px;flex-shrink:0;overflow:visible}
+strong{display:block;font:19px/1.18 var(--serif)}
+small{color:var(--muted);font-size:12px}
+.arrow{font:21px/1 'Segoe UI Symbol',sans-serif;color:var(--gold)}
+.match td:nth-last-child(-n+3),.match .arrow{color:#8fdbb4}
+.score{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.score i{display:block;height:4px;width:44px;background:linear-gradient(to right,#89ccb7 var(--pct),#354753 var(--pct));border-radius:4px}
+.foot{display:flex;gap:10px 25px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:17px 0 28px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+details{max-width:760px}summary{cursor:pointer}p{line-height:1.55;margin:9px 0}
+@media(max-width:1180px){
+  .wrap{width:96%}th,td{padding-inline:8px}.score i{display:none}.cell{gap:8px}
+  th{font-size:12px}td{font-size:14px}td:last-child,th:last-child{padding-right:12px}
+}
+@media(max-width:970px){
+  .frame{border:none;background:none;overflow:visible}.wrap{width:92%}
+  table,td{display:block}thead{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  tbody tr{display:grid;grid-template-columns:repeat(6,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  tbody tr:hover{background:#1b2a38}tr.match{border-color:#6dc9a179}
+  tr td{border:0;padding:8px 0;grid-column:span 3}
+  td:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:3px}
+  td:nth-child(2),td:nth-child(4){grid-column:span 4}
+  td:nth-child(3),td:nth-child(5){grid-column:span 2;text-align:left}
+  td:nth-child(5){font-size:17px}
+  td:nth-child(6),td:nth-child(7),td:nth-child(8){grid-column:span 2;border-top:1px solid var(--line);border-left:none;text-align:center;padding:11px 0 0;margin-top:3px}
+  td:nth-child(n+2):nth-child(-n+5):before{content:attr(data-label);color:var(--muted);display:block;font:12px 'Segoe UI',sans-serif;margin-bottom:4px}
+  .score{justify-content:center}.cell{gap:16px}.cell svg{width:64px;height:40px}
+}
+@media(max-width:700px){
+  nav{height:59px}.brand{gap:12px;font-size:14px}.brand b{font-size:24px;padding-right:12px}
+  .intro{flex-direction:column;align-items:stretch;padding:20px 0 16px;gap:14px}
+  .guess{justify-content:space-between;gap:8px;font-size:14px}select{min-width:0;flex:1;max-width:62%}
+  tbody{grid-template-columns:1fr}button{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><b>1444</b><a href="index.html" id="back"></a></div>
+<div class="switch" role="group" aria-label="RU / EN"><button lang="ru">RU</button><button lang="en">EN</button></div></nav></header>
+<main class="wrap">
+ <div class="intro"><h1></h1><label class="guess"><span></span><select id="guess"></select></label></div>
+ <div class="frame"><table><thead></thead><tbody></tbody></table></div>
+ <div class="foot">
+  <details><summary></summary><div id="method"></div></details>
+  <span>11.11.1444 · <a href="https://www.geonames.org/export/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+ </div>
+</main>
+<script>
+const db=/*DATABASE*/{};
+const shapes=/*SHAPES*/{};
+if(!db.countries){
+ location.replace('../hints.html');
+}else{
+const $=q=>document.querySelector(q);
+const labels={
+ ru:{title:'База подсказок',back:'← Галерея',guess:'Ваша догадка',km:'км',
+ head:['Загаданная страна','Размер на карте','Длина','Ближайшие соседи','Первая буква','Расстояние','Курс','Близость'],
+ method:'Как читать подсказки',desc:'Каждая строка — возможный ответ. Стрелка ведёт от столицы вашей догадки к столице в строке по прямой на карте Меркатора. Гринвич в центре, края карты в Тихом океане не соединяются. Расстояния измеряем в километрах по масштабу на экваторе.',
+ note:'Близость линейно убывает до нуля на '+db.rules.proximity_range_km.toLocaleString('ru')+' км. Только верный ответ даёт 100 %. Первые четыре ошибки открывают размер всех владений, число букв, двух ближайших соседей и первую букву. Соседей выбираем по тем же расстояниям между столицами.'},
+ en:{title:'Hint database',back:'← Gallery',guess:'Your guess',km:'km',
+ head:['Target country','Size on the map','Letters','Nearest neighbours','Initial','Distance','Bearing','Proximity'],
+ method:'How to read the hints',desc:'Each row represents a possible answer. The arrow follows a straight line from your chosen capital to the target capital on a Mercator map centred on Greenwich. The map does not wrap across the Pacific. Distances use the equator’s kilometre scale.',
+ note:'Proximity decreases linearly to zero at '+db.rules.proximity_range_km.toLocaleString('en')+' km. Only a correct answer scores 100%. The first four misses reveal the size of all territories, name length, the two nearest neighbours and the initial. The same distances between capitals determine the nearest neighbours.'}
+};
+const arrows={N:'↑',NE:'↗',E:'→',SE:'↘',S:'↓',SW:'↙',W:'←',NW:'↖'};
+const palette=['#70c7ba','#e19976','#9e9ae4','#e3bc71','#7eb2e1','#d783a2','#9fc87b','#ce9cde','#66c4e0','#ea8275'];
+for(let i=palette.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1));[palette[i],palette[j]]=[palette[j],palette[i]];
+}
+let lang='ru';
+function rows(){
+ const source=$('#guess').value, l=labels[lang];
+ $('tbody').innerHTML=db.countries.map((c,i)=>{
+   const f=c.from_guesses[source], shape=shapes[c.tag], text=c.letters[lang], v=c.capital;
+   const cells=[
+    '<div class="cell"><svg aria-hidden="true" viewBox="0 0 '+shape.w+' '+shape.h+'"><path fill-rule="evenodd" fill="'+palette[i]+'" d="'+shape.path+'"/></svg>'+
+    '<div title="'+c.tag+' · '+v.lat+', '+v.lon+'"><strong>'+c.names[lang]+'</strong><small>'+v.names[lang]+'</small></div></div>',
+    db.rules.size_labels[c.size][lang],text.length+(lang==='ru'?({one:' буква',few:' буквы',many:' букв'})[new Intl.PluralRules(lang).select(text.length)]:''),
+    c.neighbors.map(n=>'<span title="'+n.km+' '+l.km+'">'+n.names[lang]+'</span>').join(', '),
+    text.initial,f.km.toLocaleString(lang)+' '+l.km,
+    '<span class="arrow">'+(arrows[f.direction]||(c.tag===source?'✓':'–'))+'</span>',
+    '<div class="score"><i style="--pct:'+f.proximity+'%"></i>'+f.proximity+'%</div>'
+   ];
+   return '<tr class="'+(c.tag===source?'match':'')+'">'+cells.map((s,k)=>'<td data-label="'+l.head[k]+'">'+s+'</td>').join('')+'</tr>';
+ }).join('');
+}
+function setLanguage(code){
+ lang=code;const l=labels[lang],selected=$('#guess').value;
+ document.documentElement.lang=lang;
+ document.title='1444 · '+l.title;
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.lang===lang));
+ $('#back').textContent=l.back;$('h1').textContent=l.title;$('.guess span').textContent=l.guess;
+ $('summary').textContent=l.method;$('#method').innerHTML='<p>'+l.desc+'</p><p>'+l.note+'</p>';
+ $('thead').innerHTML='<tr>'+l.head.map((s,i)=>'<th scope="col">'+(i>0&&i<5?'<span>'+i+'</span>':'')+s+'</th>').join('')+'</tr>';
+ $('#guess').replaceChildren(...db.countries.map(c=>new Option(c.names[lang],c.tag)));
+ if(selected)$('#guess').value=selected;
+ rows();
+}
+document.querySelectorAll('button').forEach(el=>el.onclick=()=>setLanguage(el.lang));
+$('#guess').onchange=rows;
+setLanguage(lang);
+}
+</script>
+</body>
+</html>

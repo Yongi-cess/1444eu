@@ -1,0 +1,24 @@
+* text=auto
+*.png binary
+*.zip binary
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.conf text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=lf
+tools/*.html text eol=lf
+data/*.json text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+
+# Keep generated files available offline without obscuring source reviews.
+/*.html linguist-generated=true
+/*.json linguist-generated=true
+gallery-all/*.html linguist-generated=true
+gallery-all/*.json linguist-generated=true
+gallery-all/silhouettes/*.svg linguist-generated=true
+silhouettes/**/*.svg linguist-generated=true

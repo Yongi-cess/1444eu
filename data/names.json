@@ -1,0 +1,20 @@
+{
+  "playable": {
+    "POR": {"ru":"Португалия","capital_ru":"Лиссабон","capital_en":"Lisbon","aliases":["Королевство Португалия","Kingdom of Portugal"]},
+    "CAS": {"ru":"Кастилия","capital_ru":"Толедо","capital_en":"Toledo","aliases":["Кастильская корона","Castilla","Crown of Castile"]},
+    "MOS": {"ru":"Московия","capital_ru":"Москва","capital_en":"Moscow","aliases":["Москва","Московское княжество","Великое княжество Московское","Moscow","Muscowy"]},
+    "TUR": {"ru":"Османы","capital_ru":"Эдирне","capital_en":"Edirne","aliases":["Османская империя","Турция","Ottoman Empire","The Ottomans","Turkey"]},
+    "BYZ": {"ru":"Византия","capital_ru":"Константинополь","capital_en":"Constantinople","aliases":["Византийская империя","Восточная Римская империя","Byzantine Empire","Eastern Roman Empire"]},
+    "VEN": {"ru":"Венеция","capital_ru":"Венеция","capital_en":"Venice","aliases":["Венецианская республика","Republic of Venice","Venezia"]},
+    "GEN": {"ru":"Генуя","capital_ru":"Генуя","capital_en":"Genoa","aliases":["Генуэзская республика","Republic of Genoa","Genova"]},
+    "CYP": {"ru":"Кипр","capital_ru":"Никосия","capital_en":"Nicosia","aliases":["Кипрское королевство","Kingdom of Cyprus"]},
+    "ULM": {"ru":"Ульм","capital_ru":"Ульм","capital_en":"Ulm","aliases":["Вольный город Ульм","Free City of Ulm"]},
+    "RYU": {"ru":"Рюкю","capital_ru":"Сюри","capital_en":"Shuri","aliases":["Рю-кю","Королевство Рюкю","Ryūkyū","Ryukyu Kingdom"]}
+  },
+  "neighbors_ru": {
+    "GRA":"Гранада","NAV":"Наварра","TVE":"Тверь","RYA":"Рязань",
+    "WAL":"Валахия","KNI":"Госпитальеры","FER":"Феррара","TNT":"Трент",
+    "MFA":"Монферрат","SZO":"Салуццо","KAR":"Караман","RAM":"Рамазан",
+    "MEM":"Мемминген","AUG":"Аугсбург","SMZ":"Симадзу","ITO":"Ито"
+  }
+}
