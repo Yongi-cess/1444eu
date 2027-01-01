@@ -99,7 +99,7 @@ def build(folder, output, *, site=False):
 
     game["world"] = world_data(folder, report, db, shapes)
     output.parent.mkdir(exist_ok=True, parents=True)
-    output.write_text(render_game(game, shapes), encoding="utf-8")
+    output.write_text(render_game(game, shapes), encoding="utf-8", newline="\n")
     print(f"{output}: {n} countries, {len(shapes)} silhouettes, {n*n} ordered pairs")
     if site:
         package_site(output)

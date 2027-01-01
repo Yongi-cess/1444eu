@@ -1,0 +1,92 @@
+name: Release 1444eu
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-1444eu-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Build and verify the committed game
+        id: package
+        run: |
+          python -m pip install -r requirements.txt
+          python -B tools/build_game.py --site
+          python -B tools/stage_site.py 1444eu --check
+          git show HEAD:game.html | cmp - dist/index.html
+          echo "digest=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Test rules, data and packaging
+        run: |
+          python -B -m unittest discover -s tools
+          python -B deploy/test_publish.py
+          node --test tools/test_round.js tools/test_round_all.js tools/test_daily.js
+      - name: Test the game in Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+          node tools/test_game_all.cjs
+          node tools/test_daily.cjs
+          node tools/test_world.cjs
+          node tools/test_site.cjs
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment:
+      name: production
+      url: https://1444eu.com/
+    steps:
+      - name: Retrieve only the verified page from the latest main
+        env:
+          DIGEST: ${{ needs.verify.outputs.digest }}
+        run: |
+          git clone -q --branch main --depth=1 --no-tags --no-checkout --filter=blob:none \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" repo
+          test "$(git -C repo rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C repo show HEAD:game.html > index.html
+          echo "$DIGEST  index.html" | sha256sum --check
+      - name: Publish with a restricted SSH key
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+        run: |
+          umask 077
+          dir="$(mktemp -d)"
+          trap 'rm -f "$dir/key" "$dir/known_hosts"; rmdir "$dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$dir/known_hosts"
+          unset DEPLOY_KEY DEPLOY_KNOWN_HOSTS
+          ssh -T -F /dev/null -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known_hosts" \
+            -o ConnectTimeout=15 -o ClearAllForwardings=yes deploy1444@1444eu.com \
+            "publish $GITHUB_SHA $DIGEST" < index.html
+      - name: Check the public HTTPS response
+        env:
+          DIGEST: ${{ needs.verify.outputs.digest }}
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 25 -o live.html https://1444eu.com/
+          echo "$DIGEST  live.html" | sha256sum --check
