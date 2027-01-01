@@ -16,8 +16,7 @@ def render_game(database, shapes):
     # The unbuilt template redirects to the game when opened directly.
     html = re.sub(r"/\*PREVIEW\*/.*?/\*END_PREVIEW\*/", "", html, flags=re.DOTALL)
     for marker, filename in (("/*STYLE*/", "game.css"), ("/*RULES*/", "round.js"),
-                             ("/*DAILY*/", "daily.js"), ("/*STORAGE*/", "storage.js"),
-                             ("/*WORLD*/", "world.js"), ("/*WORLD_STYLE*/", "world.css"),
+                             ("/*STORAGE*/", "storage.js"),
                              ("/*INTERFACE*/", "game.js")):
         if html.count(marker) != 1:
             raise ValueError(f"Check game template marker {marker}")
@@ -38,32 +37,6 @@ def package_site(output):
     with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
         bundle.write(index, arcname="index.html")
     print(f"Static site: {index}\nUpload archive: {archive}")
-
-
-def world_data(folder, report, db, shapes):
-    """Reposition the existing silhouette paths on the original province grid."""
-    file = folder / "world.json"
-    if not file.is_file():
-        raise ValueError("Build the world layer with tools/generate_world.py first")
-    world = json.loads(file.read_text("utf-8"))
-    catalog = json.loads((folder / "silhouettes.json").read_text("utf-8"))
-    by_tag = {row["tag"]: row for row in catalog}
-    w, h = world["width"], world["height"]
-    if (w != report["map"]["width"] or h != report["map"]["height"] or not world["land"]
-            or len(catalog) != len(shapes) or by_tag.keys() != shapes.keys()
-            or world["anchors"].keys() != shapes.keys()):
-        raise ValueError("World layer and silhouette catalogue do not match")
-    positions = {}
-    for country in db["countries"]:
-        tag = country["tag"]
-        row, shape = by_tag[tag], shapes[tag]
-        x, y, sw, sh = row["bounds"]
-        ax, ay = world["anchors"][tag]
-        if (sw != shape["w"] or sh != shape["h"] or row["provinces"] != country["provinces"]
-                or not (0 <= x <= ax < x + sw <= w and 0 <= y <= ay < y + sh <= h)):
-            raise ValueError(f"Check map position for {tag}")
-        positions[tag] = [x, y, ax, ay]
-    return dict(width=w, height=h, land=world["land"], positions=positions)
 
 
 def build(folder, output, *, site=False):
@@ -94,9 +67,9 @@ def build(folder, output, *, site=False):
         item["capital"] = {key: c["capital"][key] for key in ("names", "kind")}
         game["countries"].append(item)
 
-    game["world"] = world_data(folder, report, db, shapes)
     output.parent.mkdir(exist_ok=True, parents=True)
-    output.write_text(render_game(game, shapes), encoding="utf-8")
+    # Preserve the line endings of the published standalone page on every platform.
+    output.write_text(render_game(game, shapes), encoding="utf-8", newline="\r\n")
     print(f"{output}: {n} countries, {len(shapes)} silhouettes, {n*n} ordered pairs")
     if site:
         package_site(output)
