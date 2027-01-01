@@ -137,12 +137,12 @@ input::placeholder{color:var(--muted);opacity:.85}
  min-height:46px;font-size:15px;font-variant-numeric:tabular-nums}
 .country{gap:12px;font:18px var(--serif)}
 .dot{width:11px;height:11px;border-radius:50%;background:var(--dot);border:1px solid #fff6;flex-shrink:0}
-.dist,.score{justify-content:flex-end;white-space:nowrap;gap:10px}
-.score i{flex:1;max-width:65px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--good) var(--value),var(--line) var(--value))}
+.dist{justify-content:flex-end;white-space:nowrap}
+.score i{width:74px}
 .direction{color:var(--gold);border-inline:1px solid var(--line);display:grid;place-items:center}
 .direction svg{stroke-width:2.1}
 .correct,#game[data-status=won] #result{background:color-mix(in srgb,var(--good) 10%,var(--panel));border-color:color-mix(in srgb,var(--good) 60%,var(--line))}
-.correct .direction,.correct .score{color:var(--good)}
+.correct .direction{color:var(--good)}
 #result{background:var(--panel);border:1px solid var(--brass);padding:15px 20px;gap:16px;border-radius:10px}
 #summary{flex:1}
 #summary strong{display:block;font:26px/1.2 var(--serif);color:var(--ink);margin:2px 0}
@@ -224,7 +224,10 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  #backToFree{border:1px solid var(--line);border-radius:9px;gap:5px}
  #log{margin-top:14px}.headings{font-size:11px}.row{grid-template-columns:minmax(0,1fr) 28% 12% 19%}.row>*{padding:0 7px}
  .attempt{font-size:13px;min-height:42px}.country{font-size:16px;gap:7px}.dot{width:8px;height:8px}
- .score i{display:none}#terrain{display:none}
+ .score{flex-direction:column-reverse;align-items:flex-end;justify-content:center;gap:4px}
+ .score i{width:min(100%,52px);height:5px}
+ .score span{line-height:1.1;min-width:0}
+ #terrain{display:none}
 }
 @media(max-width:390px){
  #modes button{gap:6px;font-size:13px}

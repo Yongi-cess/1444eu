@@ -24,9 +24,8 @@ SIZE_LABELS = {
 }
 PERCENTILES = [10, 33, 67, 90]
 EARTH_KM = 6371.0088
-# The largest separation in the 1444 catalogue is 40,988 projected km.
-# Keep one fixed scale for both the ten-country example and the complete game.
-PROXIMITY_RANGE_KM = 41000
+# One percentage point per 200 displayed km. The map itself does not wrap.
+PROXIMITY_RANGE_KM = 20000
 COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
 
@@ -61,13 +60,22 @@ def distance_bearing(origin, target):
     return math.hypot(east, north), math.degrees(math.atan2(east, north)) % 360
 
 
+def proximity(km: int) -> int:
+    """Score a miss using the displayed distance, rounding half points up."""
+    if km >= PROXIMITY_RANGE_KM:
+        return 0
+    scaled = (PROXIMITY_RANGE_KM - km) * 100
+    score = (scaled + PROXIMITY_RANGE_KM // 2) // PROXIMITY_RANGE_KM
+    return max(1, min(99, score))
+
+
 def feedback(guess, target, locations):
     if guess == target:
         return dict(km=0, direction=None, proximity=100)
     km, bearing = distance_bearing(locations[guess], locations[target])
     direction = COMPASS[int((bearing+22.5)//45) % 8] if km > 0 else None
-    score = math.floor(100 * (1 - km/PROXIMITY_RANGE_KM) + .5)
-    return dict(km=round(km), direction=direction, proximity=max(0, min(99, score)))
+    displayed_km = round(km)
+    return dict(km=displayed_km, direction=direction, proximity=proximity(displayed_km))
 
 
 def read_locations(capitals):

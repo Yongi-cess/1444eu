@@ -5,6 +5,7 @@ const game = $('#game'), input = $('#guess'), list = $('#suggestions');
 const palette = ['#70c7ba','#e19976','#9e9ae4','#e3bc71','#7eb2e1','#d783a2','#9fc87b','#ce9cde','#66c4e0','#ea8275','#81c9a1','#c4c67d'];
 const compass = ['E','SE','S','SW','W','NW','N','NE'];
 const total=database.countries.length;
+const proximityLimit=database.rules.proximity_range_km;
 const session=Storage1444.open(database,palette);
 const schedule=database.matrix?Daily1444.create(database):null;
 let worldViewer;
@@ -40,7 +41,7 @@ const text = {
     steps:[
       'Нажмите на силуэт, чтобы увеличить его. Север сверху, цвет случайный. Видны все владения.',
       'Введите название на русском или английском. Выберите вариант из списка и нажмите «Ответить» или Enter. Повтор не тратит попытку.',
-      'Стрелка ведёт от выбранной столицы к загаданной по прямой на карте Меркатора, без перехода через край карты. Километры считаются в масштабе экватора. Чем ближе ответ, тем выше процент. Только верный ответ даёт 100 %.',
+      'Стрелка ведёт от выбранной столицы к загаданной по прямой на карте Меркатора, без перехода через край карты. Километры считаются в масштабе экватора. Близость растёт от оранжевого к зелёному. От '+proximityLimit.toLocaleString('ru')+' км — 0 %, при верном ответе — 100 %.',
       'Первые четыре ошибки откроют размер страны, длину названия, две страны с ближайшими столицами и первую букву. Буквы зависят от языка игры.'
     ]
   },
@@ -72,7 +73,7 @@ const text = {
     steps:[
       'Select the silhouette to zoom in. North is up, colours are random and all territories are included.',
       'Start typing an English name. Click a suggestion or use ↑ ↓, then press Guess or Enter. Repeated guesses cost no attempts.',
-      'The arrow points from your capital to the target on a Mercator map. Distance follows a straight line at the equatorial scale, without wrapping around the edges. Closer guesses score higher. Only the correct answer earns 100%.',
+      'The arrow points from your capital to the target on a Mercator map. Distance follows a straight line at the equatorial scale, without wrapping around the edges. The bar goes from orange to green as you get closer. Guesses at least '+proximityLimit.toLocaleString('en')+' km away score 0%. Only the correct answer earns 100%.',
       'The first four misses reveal size, name length, the two countries with the nearest capitals and the initial. Letters follow the language of the game.'
     ]
   }
@@ -200,7 +201,7 @@ function render(lastUnlocked=4,submitted=false){
       '<span class="country"><i class="dot" style="--dot:'+paint(country.tag)+'"></i><span>'+country.names[lang]+'</span></span>'+
       '<span class="dist">'+number(km)+' '+t().km+'</span>'+
       '<span class="direction" role="img" aria-label="'+(correct?t().hit:t().directions[d]||'–')+'">'+arrow+'</span>'+
-      '<span class="score"><i style="--value:'+proximity+'%"></i>'+proximity+'%</span></li>';
+      proximityBar(proximity)+'</li>';
   }).join('');
   $('#note').textContent=count?t().note:t().caption;
 }
@@ -267,8 +268,8 @@ function shareResult(){
   const tiles=Array.from({length:6},(_,i)=>{
     const guess=round.guesses[i];
     if(!guess)return '⬜';
-    if(guess.country===round.target)return '🟩';
-    return guess.proximity>=90?'🟨':guess.proximity>=75?'🟧':'🟥';
+    if(guess.country===round.target)return '✅';
+    return ['🟧','🟨','🟢','🟩'][proximityBand(guess.proximity)];
   });
   return ['1444 · '+t().daily+' · '+puzzle.day,tiles.join('')+' '+score+'/6','https://1444eu.com/#daily'].join('\n');
 }

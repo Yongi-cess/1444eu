@@ -5,7 +5,8 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from generate_hints import DEFAULT, compact, page_data
+from generate_hints import DEFAULT, compact, embed_proximity, page_data
+from hints import PROXIMITY_RANGE_KM
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -13,6 +14,7 @@ TOOLS = Path(__file__).resolve().parent
 def render_game(database, shapes):
     """The prototype and full game share the same interface and round logic."""
     html = (TOOLS / "game.html").read_text("utf-8")
+    html = embed_proximity(html)
     # The unbuilt template redirects to the game when opened directly.
     html = re.sub(r"/\*PREVIEW\*/.*?/\*END_PREVIEW\*/", "", html, flags=re.DOTALL)
     for marker, filename in (("/*STYLE*/", "game.css"), ("/*RULES*/", "round.js"),
@@ -72,7 +74,8 @@ def build(folder, output, *, site=False):
     n = len(db["countries"])
     tags = {c["tag"] for c in db["countries"]}
     if (db["rules"].get("distance_method") != "mercator"
-            or db["rules"].get("wrap_longitude") is not False):
+            or db["rules"].get("wrap_longitude") is not False
+            or db["rules"].get("proximity_range_km") != PROXIMITY_RANGE_KM):
         raise ValueError("Rebuild map feedback with tools/generate_hints.py before building the game")
     if (not report["catalog"]["valid"] or n != report["history"]["countries"] or len(tags) != n
             or db["game"] != report["game"] or db["date"] != report["history"]["date"]

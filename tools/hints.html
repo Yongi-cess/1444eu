@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1444 · База подсказок</title>
+<!--PROXIMITY-->
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#0e151d;--panel:#17222e;--gold:#e4c185;--ink:#f6f0df;--line:#34404d;--muted:#a9b5c1;--serif:Georgia,'Times New Roman',serif}
@@ -46,13 +47,11 @@ strong{display:block;font:19px/1.18 var(--serif)}
 small{color:var(--muted);font-size:12px}
 .arrow{font:21px/1 'Segoe UI Symbol',sans-serif;color:var(--gold)}
 .match td:nth-last-child(-n+3),.match .arrow{color:#8fdbb4}
-.score{display:flex;align-items:center;justify-content:flex-end;gap:10px}
-.score i{display:block;height:4px;width:44px;background:linear-gradient(to right,#89ccb7 var(--pct),#354753 var(--pct));border-radius:4px}
 .foot{display:flex;gap:10px 25px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:17px 0 28px}
 .foot a{text-decoration:underline;text-underline-offset:3px}
 details{max-width:760px}summary{cursor:pointer}p{line-height:1.55;margin:9px 0}
 @media(max-width:1180px){
-  .wrap{width:96%}th,td{padding-inline:8px}.score i{display:none}.cell{gap:8px}
+  .wrap{width:96%}th,td{padding-inline:8px}.score{gap:5px}.cell{gap:8px}
   th{font-size:12px}td{font-size:14px}td:last-child,th:last-child{padding-right:12px}
 }
 @media(max-width:970px){
@@ -123,7 +122,7 @@ function rows(){
     c.neighbors.map(n=>'<span title="'+n.km+' '+l.km+'">'+n.names[lang]+'</span>').join(', '),
     text.initial,f.km.toLocaleString(lang)+' '+l.km,
     '<span class="arrow">'+(arrows[f.direction]||(c.tag===source?'✓':'–'))+'</span>',
-    '<div class="score"><i style="--pct:'+f.proximity+'%"></i>'+f.proximity+'%</div>'
+    proximityBar(f.proximity)
    ];
    return '<tr class="'+(c.tag===source?'match':'')+'">'+cells.map((s,k)=>'<td data-label="'+l.head[k]+'">'+s+'</td>').join('')+'</tr>';
  }).join('');

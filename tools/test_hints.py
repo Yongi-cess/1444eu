@@ -1,11 +1,12 @@
 import json
+import math
 import unittest
 from pathlib import Path
 
 if __package__:
-    from .hints import distance_bearing, feedback, letters, search_key
+    from .hints import distance_bearing, feedback, letters, proximity, search_key
 else:
-    from hints import distance_bearing, feedback, letters, search_key
+    from hints import distance_bearing, feedback, letters, proximity, search_key
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,8 +20,8 @@ class HintTests(unittest.TestCase):
 
     def test_map_edges_do_not_wrap(self):
         points = {"A": (0, 179), "B": (0, -179)}
-        self.assertEqual(feedback("A", "B", points), dict(km=39808, direction="W", proximity=3))
-        self.assertEqual(feedback("B", "A", points), dict(km=39808, direction="E", proximity=3))
+        self.assertEqual(feedback("A", "B", points), dict(km=39808, direction="W", proximity=0))
+        self.assertEqual(feedback("B", "A", points), dict(km=39808, direction="E", proximity=0))
 
     def test_mercator_scale_and_bearings(self):
         self.assertAlmostEqual(distance_bearing((0, 0), (60, 0))[0], 8390.35035, places=4)
@@ -35,9 +36,28 @@ class HintTests(unittest.TestCase):
     def test_extreme_scores(self):
         points = {"A": (0, 0), "B": (0, 0), "C": (0, 180), "D": (80, -180)}
         self.assertEqual(feedback("A", "B", points)["proximity"], 99)
-        self.assertEqual(feedback("A", "A", points)["proximity"], 100)
-        self.assertEqual(feedback("A", "C", points)["proximity"], 51)
+        self.assertEqual(feedback("A", "A", points), dict(km=0, direction=None, proximity=100))
+        self.assertEqual(feedback("A", "C", points), dict(km=20015, direction="E", proximity=0))
         self.assertEqual(feedback("C", "D", points)["proximity"], 0)
+
+    def test_proximity_boundaries(self):
+        # A half percentage point rounds up, including at the colour boundaries.
+        for km, expected in (
+            (0, 99), (300, 99), (301, 98),
+            (5000, 75), (5100, 75), (5101, 74),
+            (10000, 50), (10100, 50), (10101, 49),
+            (15000, 25), (15100, 25), (15101, 24),
+            (19700, 2), (19701, 1), (19999, 1), (20000, 0), (20001, 0),
+        ):
+            with self.subTest(km=km):
+                self.assertEqual(proximity(km), expected)
+
+    def test_proximity_uses_displayed_kilometres(self):
+        for distance, km, expected in ((5100.4, 5100, 75), (19999.6, 20000, 0)):
+            with self.subTest(distance=distance):
+                points = {"A": (0, 0), "B": (0, math.degrees(distance / 6371.0088))}
+                self.assertEqual(feedback("A", "B", points),
+                                 dict(km=km, direction="E", proximity=expected))
 
 
 class DatabaseTests(unittest.TestCase):
@@ -49,6 +69,8 @@ class DatabaseTests(unittest.TestCase):
 
     def test_data_and_search(self):
         self.assertEqual(len(self.rows), 10)
+        self.assertEqual(self.db["rules"]["proximity_range_km"], 20000)
+        self.assertEqual(self.report["hints"]["rules"], self.db["rules"])
         shapes = json.loads((ROOT / "silhouettes.json").read_text("utf-8"))
         for s in shapes:
             row = self.rows[s["tag"]]
@@ -72,7 +94,7 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(info["proximity"] == 100, guess == target)
                 self.assertEqual(info["direction"] is None, guess == target)
         self.assertEqual(self.rows["CAS"]["from_guesses"]["POR"],
-                         dict(km=593, direction="E", proximity=99))
+                         dict(km=593, direction="E", proximity=97))
         self.assertEqual([n["tag"] for n in self.rows["MOS"]["neighbors"]], ["TVE", "RYA"])
         self.assertEqual([n["tag"] for n in self.rows["RYU"]["neighbors"]], ["SMZ", "ITO"])
 
@@ -83,7 +105,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertFalse(self.report["capitals"]["issues"])
         self.assertFalse(set(self.rows) & {r["tag"] for r in self.report["capitals"]["fallbacks"]})
         self.assertEqual(report["reference_check"]["adal_to_malacca"],
-                         dict(km=6733, direction="E", proximity=84))
+                         dict(km=6733, direction="E", proximity=66))
 
 
 if __name__ == "__main__":

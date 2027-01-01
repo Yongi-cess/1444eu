@@ -916,7 +916,7 @@
         67,
         90
       ],
-      "proximity_range_km": 41000,
+      "proximity_range_km": 20000,
       "earth_radius_km": 6371.0088,
       "distance_method": "mercator",
       "central_meridian_deg": 0,
@@ -928,7 +928,7 @@
       "adal_to_malacca": {
         "km": 6733,
         "direction": "E",
-        "proximity": 84
+        "proximity": 66
       },
       "malacca_size": "medium",
       "malacca_neighbors": [

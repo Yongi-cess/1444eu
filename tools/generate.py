@@ -15,6 +15,7 @@ from owners import read_owners
 from capitals import read_capitals
 from hints import COUNTRIES, RU, make_database
 from build_game import render_game
+from generate_hints import embed_proximity
 
 PROJECT = Path(__file__).resolve().parents[1]
 EU4 = Path(os.environ.get("EU4_DIR", r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"))
@@ -247,6 +248,7 @@ def build(root, bitmap, output, compare=False, *, all_countries=False):
     save_json(output / "countries.json", database)
     save_json(output / "report.json", report)
     hints = Path(__file__).with_name("hints.html").read_text("utf-8")
+    hints = embed_proximity(hints)
     data = json.dumps(database, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     icons = {row["tag"]: {k: item[k] for k in ("w", "h", "path")}
              for row, item in zip(catalog, gallery, strict=True)}

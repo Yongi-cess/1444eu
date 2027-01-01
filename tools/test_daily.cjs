@@ -70,8 +70,12 @@ async function share(page, score, fallback = false) {
   else assert(!await page.isVisible('#shareText'));
   const text = fallback ? await box.inputValue() : await page.evaluate(() => window.copied);
   assert.match(text, /2027-12-31/);
-  assert(text.includes(score + '/6'));
-  assert.match(text, /\p{Extended_Pictographic}/u);
+  const percentages = await page.locator('#history .score').allTextContents();
+  const tiles = percentages.map(value => {
+    const percent = parseInt(value, 10);
+    return percent === 100 ? '✅' : percent >= 75 ? '🟩' : percent >= 50 ? '🟢' : percent >= 25 ? '🟨' : '🟧';
+  });
+  assert.equal(text.split('\n')[1], tiles.join('') + '⬜'.repeat(6 - tiles.length) + ' ' + score + '/6');
   assert(text.includes('https://1444eu.com/#daily'));
   const country = await page.evaluate(() => window.gameRound.target);
   for (const spoiler of [country.tag, ...Object.values(country.names), ...Object.values(country.capital.names)]) {

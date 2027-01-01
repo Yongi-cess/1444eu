@@ -1,0 +1,28 @@
+<style>
+/* Shared by the game and both offline hint tables. */
+.score{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;
+ font-variant-numeric:tabular-nums;--track:#354351}
+.score[data-band="0"]{--fill:#ff9045}
+.score[data-band="1"]{--fill:#f4cd42}
+.score[data-band="2"]{--fill:#acdc70}
+.score[data-band="3"]{--fill:#2eae71}
+.light .score{--track:#f0ebdf}
+.light .score[data-band="0"]{--fill:#d6510c;--number:#b74500}
+.light .score[data-band="1"]{--fill:#a97e00;--number:#896500}
+.light .score[data-band="2"]{--fill:#638e25;--number:#507417}
+.light .score[data-band="3"]{--fill:#14743f}
+.score span{color:var(--number,var(--fill));font-weight:600;min-width:4.6ch;text-align:right}
+.score i{display:block;position:relative;width:46px;min-width:0;height:6px;border-radius:4px;background:var(--track)}
+.score i::before{content:'';display:block;width:var(--pct);height:100%;border-radius:inherit;background-color:var(--fill)}
+/* At zero the track is empty. Mark its origin without suggesting a positive score. */
+.score[data-band="0"] i::after{content:'';position:absolute;inset:0 auto 0 0;width:2px;border-radius:2px;background:var(--fill)}
+</style>
+<script>
+function proximityBand(percent) {
+  return Math.min(3, Math.floor(percent / 25));
+}
+function proximityBar(percent) {
+  return '<span class="score" data-band="'+proximityBand(percent)+'">'+
+    '<i aria-hidden="true" style="--pct:'+percent+'%"></i><span>'+percent+'%</span></span>';
+}
+</script>
