@@ -36,7 +36,7 @@
       67,
       90
     ],
-    "proximity_range_km": 41000,
+    "proximity_range_km": 20000,
     "earth_radius_km": 6371.0088,
     "distance_method": "mercator",
     "central_meridian_deg": 0,
@@ -122,47 +122,47 @@
         "CAS": {
           "km": 593,
           "direction": "W",
-          "proximity": 99
+          "proximity": 97
         },
         "MOS": {
           "km": 5917,
           "direction": "SW",
-          "proximity": 86
+          "proximity": 70
         },
         "TUR": {
           "km": 3994,
           "direction": "W",
-          "proximity": 90
+          "proximity": 80
         },
         "BYZ": {
           "km": 4253,
           "direction": "W",
-          "proximity": 90
+          "proximity": 79
         },
         "VEN": {
           "km": 2592,
           "direction": "SW",
-          "proximity": 94
+          "proximity": 87
         },
         "GEN": {
           "km": 2182,
           "direction": "SW",
-          "proximity": 95
+          "proximity": 89
         },
         "CYP": {
           "km": 4752,
           "direction": "W",
-          "proximity": 88
+          "proximity": 76
         },
         "ULM": {
           "km": 2598,
           "direction": "SW",
-          "proximity": 94
+          "proximity": 87
         },
         "RYU": {
           "km": 15309,
           "direction": "W",
-          "proximity": 63
+          "proximity": 23
         }
       }
     },
@@ -259,7 +259,7 @@
         "POR": {
           "km": 593,
           "direction": "E",
-          "proximity": 99
+          "proximity": 97
         },
         "CAS": {
           "km": 0,
@@ -269,42 +269,42 @@
         "MOS": {
           "km": 5340,
           "direction": "SW",
-          "proximity": 87
+          "proximity": 73
         },
         "TUR": {
           "km": 3411,
           "direction": "W",
-          "proximity": 92
+          "proximity": 83
         },
         "BYZ": {
           "km": 3673,
           "direction": "W",
-          "proximity": 91
+          "proximity": 82
         },
         "VEN": {
           "km": 2005,
           "direction": "SW",
-          "proximity": 95
+          "proximity": 90
         },
         "GEN": {
           "km": 1595,
           "direction": "SW",
-          "proximity": 96
+          "proximity": 92
         },
         "CYP": {
           "km": 4208,
           "direction": "W",
-          "proximity": 90
+          "proximity": 79
         },
         "ULM": {
           "km": 2046,
           "direction": "SW",
-          "proximity": 95
+          "proximity": 90
         },
         "RYU": {
           "km": 14761,
           "direction": "W",
-          "proximity": 64
+          "proximity": 26
         }
       }
     },
@@ -392,12 +392,12 @@
         "POR": {
           "km": 5917,
           "direction": "NE",
-          "proximity": 86
+          "proximity": 70
         },
         "CAS": {
           "km": 5340,
           "direction": "NE",
-          "proximity": 87
+          "proximity": 73
         },
         "MOS": {
           "km": 0,
@@ -407,37 +407,37 @@
         "TUR": {
           "km": 2691,
           "direction": "NE",
-          "proximity": 93
+          "proximity": 87
         },
         "BYZ": {
           "km": 2672,
           "direction": "N",
-          "proximity": 93
+          "proximity": 87
         },
         "VEN": {
           "km": 3347,
           "direction": "NE",
-          "proximity": 92
+          "proximity": 83
         },
         "GEN": {
           "km": 3752,
           "direction": "NE",
-          "proximity": 91
+          "proximity": 81
         },
         "CYP": {
           "km": 3352,
           "direction": "N",
-          "proximity": 92
+          "proximity": 83
         },
         "ULM": {
           "km": 3349,
           "direction": "NE",
-          "proximity": 92
+          "proximity": 83
         },
         "RYU": {
           "km": 10974,
           "direction": "NW",
-          "proximity": 73
+          "proximity": 45
         }
       }
     },
@@ -544,17 +544,17 @@
         "POR": {
           "km": 3994,
           "direction": "E",
-          "proximity": 90
+          "proximity": 80
         },
         "CAS": {
           "km": 3411,
           "direction": "E",
-          "proximity": 92
+          "proximity": 83
         },
         "MOS": {
           "km": 2691,
           "direction": "SW",
-          "proximity": 93
+          "proximity": 87
         },
         "TUR": {
           "km": 0,
@@ -569,27 +569,27 @@
         "VEN": {
           "km": 1684,
           "direction": "E",
-          "proximity": 96
+          "proximity": 92
         },
         "GEN": {
           "km": 2002,
           "direction": "E",
-          "proximity": 95
+          "proximity": 90
         },
         "CYP": {
           "km": 1194,
           "direction": "NW",
-          "proximity": 97
+          "proximity": 94
         },
         "ULM": {
           "km": 2125,
           "direction": "SE",
-          "proximity": 95
+          "proximity": 89
         },
         "RYU": {
           "km": 11440,
           "direction": "W",
-          "proximity": 72
+          "proximity": 43
         }
       }
     },
@@ -659,17 +659,17 @@
         "POR": {
           "km": 4253,
           "direction": "E",
-          "proximity": 90
+          "proximity": 79
         },
         "CAS": {
           "km": 3673,
           "direction": "E",
-          "proximity": 91
+          "proximity": 82
         },
         "MOS": {
           "km": 2672,
           "direction": "S",
-          "proximity": 93
+          "proximity": 87
         },
         "TUR": {
           "km": 287,
@@ -684,27 +684,27 @@
         "VEN": {
           "km": 1971,
           "direction": "E",
-          "proximity": 95
+          "proximity": 90
         },
         "GEN": {
           "km": 2286,
           "direction": "E",
-          "proximity": 94
+          "proximity": 89
         },
         "CYP": {
           "km": 957,
           "direction": "NW",
-          "proximity": 98
+          "proximity": 95
         },
         "ULM": {
           "km": 2409,
           "direction": "SE",
-          "proximity": 94
+          "proximity": 88
         },
         "RYU": {
           "km": 11157,
           "direction": "W",
-          "proximity": 73
+          "proximity": 44
         }
       }
     },
@@ -784,27 +784,27 @@
         "POR": {
           "km": 2592,
           "direction": "NE",
-          "proximity": 94
+          "proximity": 87
         },
         "CAS": {
           "km": 2005,
           "direction": "NE",
-          "proximity": 95
+          "proximity": 90
         },
         "MOS": {
           "km": 3347,
           "direction": "SW",
-          "proximity": 92
+          "proximity": 83
         },
         "TUR": {
           "km": 1684,
           "direction": "W",
-          "proximity": 96
+          "proximity": 92
         },
         "BYZ": {
           "km": 1971,
           "direction": "W",
-          "proximity": 95
+          "proximity": 90
         },
         "VEN": {
           "km": 0,
@@ -814,22 +814,22 @@
         "GEN": {
           "km": 410,
           "direction": "NE",
-          "proximity": 99
+          "proximity": 98
         },
         "CYP": {
           "km": 2778,
           "direction": "NW",
-          "proximity": 93
+          "proximity": 86
         },
         "ULM": {
           "km": 548,
           "direction": "SE",
-          "proximity": 99
+          "proximity": 97
         },
         "RYU": {
           "km": 13104,
           "direction": "W",
-          "proximity": 68
+          "proximity": 34
         }
       }
     },
@@ -901,32 +901,32 @@
         "POR": {
           "km": 2182,
           "direction": "NE",
-          "proximity": 95
+          "proximity": 89
         },
         "CAS": {
           "km": 1595,
           "direction": "NE",
-          "proximity": 96
+          "proximity": 92
         },
         "MOS": {
           "km": 3752,
           "direction": "SW",
-          "proximity": 91
+          "proximity": 81
         },
         "TUR": {
           "km": 2002,
           "direction": "W",
-          "proximity": 95
+          "proximity": 90
         },
         "BYZ": {
           "km": 2286,
           "direction": "W",
-          "proximity": 94
+          "proximity": 89
         },
         "VEN": {
           "km": 410,
           "direction": "SW",
-          "proximity": 99
+          "proximity": 98
         },
         "GEN": {
           "km": 0,
@@ -936,17 +936,17 @@
         "CYP": {
           "km": 3027,
           "direction": "NW",
-          "proximity": 93
+          "proximity": 85
         },
         "ULM": {
           "km": 655,
           "direction": "S",
-          "proximity": 98
+          "proximity": 97
         },
         "RYU": {
           "km": 13442,
           "direction": "W",
-          "proximity": 67
+          "proximity": 33
         }
       }
     },
@@ -1010,37 +1010,37 @@
         "POR": {
           "km": 4752,
           "direction": "E",
-          "proximity": 88
+          "proximity": 76
         },
         "CAS": {
           "km": 4208,
           "direction": "E",
-          "proximity": 90
+          "proximity": 79
         },
         "MOS": {
           "km": 3352,
           "direction": "S",
-          "proximity": 92
+          "proximity": 83
         },
         "TUR": {
           "km": 1194,
           "direction": "SE",
-          "proximity": 97
+          "proximity": 94
         },
         "BYZ": {
           "km": 957,
           "direction": "SE",
-          "proximity": 98
+          "proximity": 95
         },
         "VEN": {
           "km": 2778,
           "direction": "SE",
-          "proximity": 93
+          "proximity": 86
         },
         "GEN": {
           "km": 3027,
           "direction": "SE",
-          "proximity": 93
+          "proximity": 85
         },
         "CYP": {
           "km": 0,
@@ -1050,12 +1050,12 @@
         "ULM": {
           "km": 3269,
           "direction": "SE",
-          "proximity": 92
+          "proximity": 84
         },
         "RYU": {
           "km": 10557,
           "direction": "W",
-          "proximity": 74
+          "proximity": 47
         }
       }
     },
@@ -1119,42 +1119,42 @@
         "POR": {
           "km": 2598,
           "direction": "NE",
-          "proximity": 94
+          "proximity": 87
         },
         "CAS": {
           "km": 2046,
           "direction": "NE",
-          "proximity": 95
+          "proximity": 90
         },
         "MOS": {
           "km": 3349,
           "direction": "SW",
-          "proximity": 92
+          "proximity": 83
         },
         "TUR": {
           "km": 2125,
           "direction": "NW",
-          "proximity": 95
+          "proximity": 89
         },
         "BYZ": {
           "km": 2409,
           "direction": "NW",
-          "proximity": 94
+          "proximity": 88
         },
         "VEN": {
           "km": 548,
           "direction": "NW",
-          "proximity": 99
+          "proximity": 97
         },
         "GEN": {
           "km": 655,
           "direction": "N",
-          "proximity": 98
+          "proximity": 97
         },
         "CYP": {
           "km": 3269,
           "direction": "NW",
-          "proximity": 92
+          "proximity": 84
         },
         "ULM": {
           "km": 0,
@@ -1164,7 +1164,7 @@
         "RYU": {
           "km": 13463,
           "direction": "W",
-          "proximity": 67
+          "proximity": 33
         }
       }
     },
@@ -1230,47 +1230,47 @@
         "POR": {
           "km": 15309,
           "direction": "E",
-          "proximity": 63
+          "proximity": 23
         },
         "CAS": {
           "km": 14761,
           "direction": "E",
-          "proximity": 64
+          "proximity": 26
         },
         "MOS": {
           "km": 10974,
           "direction": "SE",
-          "proximity": 73
+          "proximity": 45
         },
         "TUR": {
           "km": 11440,
           "direction": "E",
-          "proximity": 72
+          "proximity": 43
         },
         "BYZ": {
           "km": 11157,
           "direction": "E",
-          "proximity": 73
+          "proximity": 44
         },
         "VEN": {
           "km": 13104,
           "direction": "E",
-          "proximity": 68
+          "proximity": 34
         },
         "GEN": {
           "km": 13442,
           "direction": "E",
-          "proximity": 67
+          "proximity": 33
         },
         "CYP": {
           "km": 10557,
           "direction": "E",
-          "proximity": 74
+          "proximity": 47
         },
         "ULM": {
           "km": 13463,
           "direction": "E",
-          "proximity": 67
+          "proximity": 33
         },
         "RYU": {
           "km": 0,

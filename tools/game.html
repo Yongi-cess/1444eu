@@ -7,7 +7,9 @@
 <meta name="description" content="Угадайте государство Europa Universalis IV по силуэту на 11 ноября 1444 года. Шесть попыток и четыре подсказки.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e151d'/%3E%3Cg stroke='%23e4c185'%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Cpath fill='%23e4c185' d='M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%230e151d'/%3E%3C/svg%3E">
 <title>1444 · Угадайте государство</title>
-<style>/*STYLE*/</style>
+<!--PROXIMITY-->
+<style>/*STYLE*/
+/*WORLD_STYLE*/</style>
 </head>
 <body>
 <noscript>Для игры включите JavaScript в браузере. Please enable JavaScript to play.</noscript>
@@ -40,6 +42,10 @@
   <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4.5 14 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 14 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.7"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
   <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12H19"/></symbol>
+  <symbol id="infinity" viewBox="0 0 24 24"><path d="M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5Z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></symbol>
+  <symbol id="fitBounds" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></symbol>
 </defs></svg>
 <svg id="terrain" aria-hidden="true" viewBox="0 0 1600 960" preserveAspectRatio="none"></svg>
 <header>
@@ -50,10 +56,18 @@
    <button id="lang"><svg class="ic"><use href="#globe"/></svg><span>EN</span></button>
    <button class="roundBtn" id="theme"></button>
   </nav>
+  <div id="modes" role="group" hidden>
+   <button id="freeMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
+   <button id="dailyMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="daily"></span></button>
+  </div>
  </div>
 </header>
 <main id="game">
  <h1 data-i="title"></h1>
+ <div id="dailyInfo" hidden>
+  <time id="puzzleDate"></time>
+  <span class="timer"><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><span data-i="until"></span><strong id="countdown" role="timer"></strong></span>
+ </div>
  <div class="chart">
   <div class="mapInfo">
    <time datetime="1444-11-11"><svg class="ic"><use href="#calendar"/></svg><span data-i="date"></span></time>
@@ -79,9 +93,18 @@
  <div id="feedback" role="alert"></div>
  <div id="result" hidden>
   <div class="seal" aria-hidden="true"><svg><use href="#rose"/></svg></div>
-  <div id="summary" role="status"></div>
+  <div class="solution">
+   <div id="summary" role="status"></div>
+   <button id="openWorld" aria-haspopup="dialog" hidden><svg class="ic" aria-hidden="true"><use href="#area"/></svg><span data-i="showWorld"></span></button>
+  </div>
   <button class="action" id="next"><span data-i="next"></span><svg class="ic"><use href="#arrow"/></svg></button>
+  <div id="dailyActions" hidden>
+   <button class="action" id="share"><svg class="ic" aria-hidden="true"><use href="#send"/></svg><span data-i="share"></span></button>
+   <button id="backToFree"><span data-i="free"></span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
  </div>
+ <div id="shareStatus" role="status"></div>
+ <textarea id="shareText" rows="3" readonly hidden aria-labelledby="shareStatus"></textarea>
  <section id="log" hidden>
   <div class="headings row"><span data-i="yourGuess"></span><span data-i="distance"></span><span data-i="bearing"></span><span data-i="proximity"></span></div>
   <ol id="history" aria-live="polite"></ol>
@@ -92,10 +115,39 @@
 <dialog id="rules" aria-labelledby="ruleTitle">
  <div class="dialogBar"><h2 id="ruleTitle" data-i="rules"></h2><button class="roundBtn close"><svg class="ic"><use href="#cross"/></svg></button></div>
  <p id="intro" data-i="intro"></p>
+ <p id="modeRules" data-i="modeRules" hidden></p>
  <ol id="steps"></ol>
  <div id="saveState"></div>
  <button class="action close" data-i="continue"></button>
  <p class="sources"><span data-i="unofficial"></span><br><span id="version"></span> · <a href="https://www.geonames.org/export/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+</dialog>
+<dialog id="world" aria-labelledby="worldTitle">
+ <div class="dialogBar">
+  <h2 id="worldTitle" data-i="worldTitle"></h2>
+  <time datetime="1444-11-11"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="date"></span></time>
+  <button class="roundBtn close"><svg class="ic"><use href="#cross"/></svg></button>
+ </div>
+ <div class="worldBody">
+  <div class="worldView">
+   <canvas id="worldMap" tabindex="0" aria-describedby="worldHelp"></canvas>
+   <div class="north" aria-hidden="true">N<svg><use href="#rose"/></svg></div>
+   <div id="worldTip" hidden></div>
+  </div>
+  <div class="worldControls">
+   <button id="worldAll"><svg class="ic" aria-hidden="true"><use href="#fitBounds"/></svg><span data-i="allAnswers"></span></button>
+   <button id="worldFit"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span data-i="wholeWorld"></span></button>
+   <div class="worldZoom">
+    <button id="worldMinus"><svg class="ic"><use href="#minus"/></svg></button>
+    <span id="worldScale"></span>
+    <button id="worldPlus"><svg class="ic"><use href="#plus"/></svg></button>
+   </div>
+  </div>
+  <div class="worldSide">
+   <div id="worldList"></div>
+   <canvas id="worldMini" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div id="worldHelp" data-i="worldHelp"></div>
 </dialog>
 <dialog id="zoom">
  <button class="roundBtn close"><svg class="ic"><use href="#cross"/></svg></button>
@@ -107,7 +159,9 @@
  </div>
 </dialog>
 <script>/*RULES*/</script>
+<script>/*DAILY*/</script>
 <script>/*STORAGE*/</script>
+<script>/*WORLD*/</script>
 <script>
 'use strict';
 const database=/*DATABASE*/{};

@@ -5,7 +5,8 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from generate_hints import DEFAULT, compact, page_data
+from generate_hints import DEFAULT, compact, embed_proximity, page_data
+from hints import PROXIMITY_RANGE_KM
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -13,10 +14,12 @@ TOOLS = Path(__file__).resolve().parent
 def render_game(database, shapes):
     """The prototype and full game share the same interface and round logic."""
     html = (TOOLS / "game.html").read_text("utf-8")
+    html = embed_proximity(html)
     # The unbuilt template redirects to the game when opened directly.
     html = re.sub(r"/\*PREVIEW\*/.*?/\*END_PREVIEW\*/", "", html, flags=re.DOTALL)
     for marker, filename in (("/*STYLE*/", "game.css"), ("/*RULES*/", "round.js"),
-                             ("/*STORAGE*/", "storage.js"),
+                             ("/*DAILY*/", "daily.js"), ("/*STORAGE*/", "storage.js"),
+                             ("/*WORLD*/", "world.js"), ("/*WORLD_STYLE*/", "world.css"),
                              ("/*INTERFACE*/", "game.js")):
         if html.count(marker) != 1:
             raise ValueError(f"Check game template marker {marker}")
@@ -39,13 +42,40 @@ def package_site(output):
     print(f"Static site: {index}\nUpload archive: {archive}")
 
 
+def world_data(folder, report, db, shapes):
+    """Reposition the existing silhouette paths on the original province grid."""
+    file = folder / "world.json"
+    if not file.is_file():
+        raise ValueError("Build the world layer with tools/generate_world.py first")
+    world = json.loads(file.read_text("utf-8"))
+    catalog = json.loads((folder / "silhouettes.json").read_text("utf-8"))
+    by_tag = {row["tag"]: row for row in catalog}
+    w, h = world["width"], world["height"]
+    if (w != report["map"]["width"] or h != report["map"]["height"] or not world["land"]
+            or len(catalog) != len(shapes) or by_tag.keys() != shapes.keys()
+            or world["anchors"].keys() != shapes.keys()):
+        raise ValueError("World layer and silhouette catalogue do not match")
+    positions = {}
+    for country in db["countries"]:
+        tag = country["tag"]
+        row, shape = by_tag[tag], shapes[tag]
+        x, y, sw, sh = row["bounds"]
+        ax, ay = world["anchors"][tag]
+        if (sw != shape["w"] or sh != shape["h"] or row["provinces"] != country["provinces"]
+                or not (0 <= x <= ax < x + sw <= w and 0 <= y <= ay < y + sh <= h)):
+            raise ValueError(f"Check map position for {tag}")
+        positions[tag] = [x, y, ax, ay]
+    return dict(width=w, height=h, land=world["land"], positions=positions)
+
+
 def build(folder, output, *, site=False):
     db = json.loads((folder / "countries.json").read_text("utf-8"))
     report = json.loads((folder / "report.json").read_text("utf-8"))
     n = len(db["countries"])
     tags = {c["tag"] for c in db["countries"]}
     if (db["rules"].get("distance_method") != "mercator"
-            or db["rules"].get("wrap_longitude") is not False):
+            or db["rules"].get("wrap_longitude") is not False
+            or db["rules"].get("proximity_range_km") != PROXIMITY_RANGE_KM):
         raise ValueError("Rebuild map feedback with tools/generate_hints.py before building the game")
     if (not report["catalog"]["valid"] or n != report["history"]["countries"] or len(tags) != n
             or db["game"] != report["game"] or db["date"] != report["history"]["date"]
@@ -67,9 +97,9 @@ def build(folder, output, *, site=False):
         item["capital"] = {key: c["capital"][key] for key in ("names", "kind")}
         game["countries"].append(item)
 
+    game["world"] = world_data(folder, report, db, shapes)
     output.parent.mkdir(exist_ok=True, parents=True)
-    # Preserve the line endings of the published standalone page on every platform.
-    output.write_text(render_game(game, shapes), encoding="utf-8", newline="\r\n")
+    output.write_text(render_game(game, shapes), encoding="utf-8")
     print(f"{output}: {n} countries, {len(shapes)} silhouettes, {n*n} ordered pairs")
     if site:
         package_site(output)

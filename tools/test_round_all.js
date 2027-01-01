@@ -34,6 +34,19 @@ test('the game embeds the full search index, country names, capitals and four hi
   }
 });
 
+test('all world positions match their original country bounds and capital markers', () => {
+  const {width, height, land, anchors} = require('../gallery-all/world.json');
+  const catalogue = require('../gallery-all/silhouettes.json');
+  assert.equal(compact.world.width, width);
+  assert.equal(compact.world.height, height);
+  assert.equal(compact.world.land, land);
+  assert.equal(Object.keys(compact.world.positions).length, tags.length);
+  for (const {tag,bounds:[x,y,w,h]} of catalogue) {
+    assert.deepEqual(compact.world.positions[tag], [x,y,...anchors[tag]], tag);
+    assert.deepEqual([shapes[tag].w, shapes[tag].h], [w,h], tag);
+  }
+});
+
 test('every embedded silhouette matches the standalone SVG and its dimensions', () => {
   assert.deepEqual(Object.keys(shapes).sort(), tags.slice().sort());
   for (const tag of tags) {

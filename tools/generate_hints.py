@@ -58,6 +58,13 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
+def embed_proximity(html):
+    marker = "<!--PROXIMITY-->"
+    if html.count(marker) != 1:
+        raise ValueError("Check proximity template marker")
+    return html.replace(marker, Path(__file__).with_name("proximity.html").read_text("utf-8"))
+
+
 def page_data(db, folder):
     """Keep JSON fully explicit. Embed 4 bytes per ordered pair in the viewer."""
     countries = []
@@ -101,6 +108,7 @@ def build(folder, reference, eu4=None):
                  proxy_tags=sorted(tag for tag, r in sources.items() if r["kind"] == "proxy"),
                  geonames=sum("geonames.org/" in r["source"] for r in sources.values()))
     template = Path(__file__).with_name("hints-all.html").read_text("utf-8")
+    template = embed_proximity(template)
     if template.count("/*DATABASE*/{}") != 1:
         raise ValueError("Check template marker")
     payload = compact(page_data(db, folder)).replace("<", "\\u003c")

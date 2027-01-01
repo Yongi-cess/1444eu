@@ -41,14 +41,18 @@ async function verify(browser, mobile) {
   assert.equal(await match(),'ADA');
   await target.fill('Малакка');
   assert.equal(await total(),1);
-  assert.match((await page.innerText('tbody')).replace(/\s/g,''), /6733км→84%/);
+  assert.match((await page.innerText('tbody')).replace(/\s/g,''), /6733км→66%/);
   await click('tbody .country');
   assert.match(await page.innerText('dialog'), /MLC/);
   await click('#use');
   assert.equal(await match(),'MLC');
+  await select('HTK','HTK');
+  await target.fill('HWK');
+  assert.match((await page.innerText('tbody tr:first-child')).replace(/\s/g,''), /HWK.*24362км←0%/);
+  await target.fill('');
   await select('MNG','MNG');
   await target.fill('Инну');
-  assert.match((await page.innerText('tbody tr:first-child')).replace(/\s/g,''), /21018км←49%/);
+  assert.match((await page.innerText('tbody tr:first-child')).replace(/\s/g,''), /21018км←0%/);
   await click('tbody [data-tag=INN]');
   assert.doesNotMatch(await page.innerText('dialog'), /≈|приблизительн/i);
   assert.match(await page.innerText('dialog'), /Mashteuiatsh/);
@@ -56,11 +60,11 @@ async function verify(browser, mobile) {
   await click('#use');
   assert.equal(await match(),'INN');
   await click('#about');
-  assert.match((await page.innerText('dialog')).replace(/\s/g,''), /Меркатора.*41000км/);
+  assert.match((await page.innerText('dialog')).replace(/\s/g,''), /Меркатора.*20000км/);
   await click('.close');
   await click('.switch [lang=en]');
   await target.fill('MNG');
-  assert.match((await page.innerText('tbody tr:first-child')).replace(/\s/g,''), /21,018km→49%/);
+  assert.match((await page.innerText('tbody tr:first-child')).replace(/\s/g,''), /21,018km→0%/);
   await target.fill('');
   for (const [text,tag] of [['Lau','LAI'], ['LAU','LAU'], ['SUS','SUS'], ['Sus','SOS'], ['Münster','MUN'], ['Munster','MCM']]) {
     await select(text,tag);
@@ -69,17 +73,28 @@ async function verify(browser, mobile) {
   await input.press('ArrowDown');
   await input.press('Enter');
   assert.equal(await match(),'ENG');
-  const cells = await page.locator('tbody tr').evaluateAll(items=>items.map(tr=>[
-    tr.querySelector('button').dataset.tag,Number(tr.cells[5].textContent.replace(/\D/g,'')),
-    tr.cells[6].textContent,parseInt(tr.cells[7].textContent)
-  ]));
+  const cells = await page.locator('tbody tr').evaluateAll(items=>items.map(tr=>{
+    const score=tr.querySelector('.score'), bar=score.querySelector('i');
+    return [tr.querySelector('button').dataset.tag,Number(tr.cells[5].textContent.replace(/\D/g,'')),
+      tr.cells[6].textContent,score.querySelector('span').textContent,score.dataset.band,
+      getComputedStyle(bar,'::before').backgroundColor];
+  }));
   assert.equal(cells.length,665);
   const decoded = new Map(cells.map(([tag,...pair])=>[tag,pair]));
   const arrows = {N:'↑',NE:'↗',E:'→',SE:'↘',S:'↓',SW:'↙',W:'←',NW:'↖'};
+  const colors = new Map(), percentages = new Set();
   for(const c of rows){
     const f=c.from_guesses.ENG;
-    assert.deepEqual(decoded.get(c.tag),[f.km,arrows[f.direction]||'✓',f.proximity]);
+    const [km,arrow,pct,band,color]=decoded.get(c.tag);
+    assert.deepEqual([km,arrow,pct],[f.km,arrows[f.direction]||'✓',f.proximity+'%'], c.tag);
+    assert.equal(band,String(Math.min(3,Math.floor(f.proximity/25))), c.tag);
+    percentages.add(f.proximity);
+    assert.notEqual(color,'rgba(0, 0, 0, 0)');
+    if(colors.has(band)) assert.equal(color,colors.get(band), c.tag);
+    colors.set(band,color);
   }
+  for(const pct of [0,24,25,49,50,74,75,100]) assert(percentages.has(pct), 'Missing '+pct+'%');
+  assert.equal(new Set(colors.values()).size,4);
   await target.fill('NoSuchCountry');
   assert.equal(await total(),0);
   await click('#empty button');
@@ -87,7 +102,7 @@ async function verify(browser, mobile) {
   assert.equal(await page.getAttribute('tbody tr:first-child .country','data-tag'),rows.map(c=>c.tag).sort()[0]);
   assert.doesNotMatch(await page.innerText('main'), /≈|proxies|approximate/i);
   await click('#about');
-  assert.match((await page.innerText('dialog')).replace(/\s/g,''), /Mercator.*41,000km/);
+  assert.match((await page.innerText('dialog')).replace(/\s/g,''), /Mercator.*20,000km/);
   assert.doesNotMatch(await page.innerText('dialog'), /≈|approximate/i);
   await click('.close');
   await click('.switch [lang=ru]');

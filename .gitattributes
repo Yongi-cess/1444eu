@@ -17,8 +17,6 @@ data/*.json text eol=lf
 
 # Keep generated files available offline without obscuring source reviews.
 /*.html linguist-generated=true
-# Match the deployed bytes in checkouts and GitHub downloads.
-/game.html -text whitespace=cr-at-eol
 /*.json linguist-generated=true
 gallery-all/*.html linguist-generated=true
 gallery-all/*.json linguist-generated=true

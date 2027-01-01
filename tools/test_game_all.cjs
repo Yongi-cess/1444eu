@@ -46,7 +46,8 @@ async function exercise(browser, mobile) {
         tag: e.dataset.tag,
         name: e.querySelector('.country').textContent.trim(),
         km: Number(e.querySelector('.dist').textContent.replace(/\D/g, '')),
-        pct: parseInt(e.querySelector('.score').textContent),
+        pct: e.querySelector('.score span').textContent,
+        band: e.querySelector('.score').dataset.band,
         arrow: e.querySelector('.direction svg').style.transform,
         color: e.querySelector('.dot').style.getPropertyValue('--dot'),
       })),
@@ -72,7 +73,8 @@ async function exercise(browser, mobile) {
       const f = goal.from_guesses[a.tag];
       assert.equal(a.name, byTag.get(a.tag).names[lang]);
       assert.equal(a.km, f.km);
-      assert.equal(a.pct, f.proximity);
+      assert.equal(a.pct, f.proximity + '%');
+      assert.equal(a.band, String(Math.min(3, Math.floor(f.proximity / 25))));
       assert.equal(a.arrow, f.direction ? 'rotate(' + directions.indexOf(f.direction)*45 + 'deg)' : '');
       assert.match(a.color, /^#[a-f\d]{6}$/i);
       if (a.tag === tag) assert.equal(a.color, targetPaint);
@@ -190,7 +192,7 @@ async function exercise(browser, mobile) {
   const first = page.locator('#history li').first();
   assert.equal(await first.locator('.direction').getAttribute('aria-label'), 'Запад');
   assert.equal((await first.locator('.dist').innerText()).replace(/\s/g,''), '21018км');
-  assert.equal(await first.locator('.score').innerText(), '49%');
+  assert.equal(await first.locator('.score').innerText(), '0%');
   if (!mobile && process.argv.includes('--preview')) {
     await input.blur();
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -201,6 +203,40 @@ async function exercise(browser, mobile) {
   await press('#lang');
   await check('INN', ['MNG']);
   assert.equal(await first.locator('.direction').getAttribute('aria-label'), 'West');
+
+  await submit('INN');
+  await press('#lang');
+  await next('HWK');
+  const guesses = ['HTK','TIM','SWE','CCQ','ZNI','HWK'];
+  for (const tag of guesses) await submit(tag);
+  await check('HWK', guesses, 'won');
+  assert.equal(await first.locator('.direction').getAttribute('aria-label'), 'Запад');
+  assert.equal((await first.locator('.dist').innerText()).replace(/\s/g,''), '24362км');
+  assert.equal(await first.locator('.score').innerText(), '0%');
+  if (!mobile && process.argv.includes('--preview')) {
+    await page.locator('#log').screenshot({path:path.join(root, 'game-proximity.png')});
+  }
+  for (const light of [false, true]) {
+    if (light) await press('#theme');
+    assert.equal(await page.locator('html').evaluate(el => el.classList.contains('light')), light);
+    const bars = await page.locator('#history .score').evaluateAll(scores => scores.map(score => {
+      const bar = score.querySelector('i'), fill = getComputedStyle(bar, '::before');
+      const {width,height} = bar.getBoundingClientRect();
+      return {width, height, visible:bar.checkVisibility({visibilityProperty:true, opacityProperty:true}),
+        pct:parseInt(score.querySelector('span').textContent), band:score.dataset.band,
+        filled:parseFloat(fill.width), color:fill.backgroundColor};
+    }));
+    const colors = new Map();
+    for (const bar of bars) {
+      assert(bar.visible && bar.width > 0 && bar.height > 0, 'Hidden bar at ' + bar.pct + '%');
+      assert(Math.abs(bar.filled - bar.width * bar.pct / 100) < 0.1, 'Wrong bar width at ' + bar.pct + '%');
+      assert.notEqual(bar.color, 'rgba(0, 0, 0, 0)');
+      if (colors.has(bar.band)) assert.equal(bar.color, colors.get(bar.band));
+      colors.set(bar.band, bar.color);
+    }
+    assert.equal(new Set(colors.values()).size, 4);
+  }
+  assert.deepEqual(errors, []);
   await page.close();
   console.log('PASS', mobile?'mobile':'desktop', '665-country offline game, search, feedback, long names, win/loss');
 }

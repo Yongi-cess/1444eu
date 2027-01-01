@@ -45,6 +45,8 @@ class FullHintsTests(unittest.TestCase):
         report = self.report
         self.assertEqual((report["countries"], report["pairs"]), (665, 442225))
         self.assertEqual(report["rules"], self.db["rules"])
+        self.assertEqual(report["reference_check"]["adal_to_malacca"],
+                         dict(km=6733, direction="E", proximity=66))
         self.assertEqual(report["location_kinds"], Counter(r["kind"] for r in refs))
         self.assertEqual(report["proxy_tags"], sorted(r["tag"] for r in refs if r["kind"] == "proxy"))
         self.assertEqual(report["size_counts"], Counter(c["size"] for c in self.rows))
@@ -91,6 +93,7 @@ class FullHintsTests(unittest.TestCase):
 
     def test_page_matches_every_json_answer(self):
         self.assertEqual(self.page["sizes"], self.db["rules"]["size_labels"])
+        self.assertEqual(self.page["proximity_range_km"], self.db["rules"]["proximity_range_km"])
         for i, (c, card) in enumerate(zip(self.rows, self.page["countries"], strict=True)):
             with self.subTest(target=c["tag"]):
                 for key in ("tag", "names", "capital", "size", "letters", "neighbors", "area_px"):
@@ -104,12 +107,14 @@ class FullHintsTests(unittest.TestCase):
                     if answers[tag] != dict(km=km, direction=COMPASS[bearing], proximity=percent):
                         self.fail(f"Embedded answer differs for {tag} → {c['tag']}")
 
-    def test_ming_to_innu_points_left_on_the_map(self):
+    def test_distant_guesses_keep_their_map_directions(self):
         by_tag = dict(zip(self.tags, self.rows))
-        self.assertEqual(by_tag["INN"]["from_guesses"]["MNG"],
-                         dict(km=21018, direction="W", proximity=49))
-        self.assertEqual(by_tag["MNG"]["from_guesses"]["INN"],
-                         dict(km=21018, direction="E", proximity=49))
+        for guess, target, km in (("MNG", "INN", 21018), ("HTK", "HWK", 24362)):
+            with self.subTest(guess=guess, target=target):
+                self.assertEqual(by_tag[target]["from_guesses"][guess],
+                                 dict(km=km, direction="W", proximity=0))
+                self.assertEqual(by_tag[guess]["from_guesses"][target],
+                                 dict(km=km, direction="E", proximity=0))
 
     def test_mercator_and_nearest_neighbors(self):
         rules = self.db["rules"]
@@ -117,7 +122,7 @@ class FullHintsTests(unittest.TestCase):
         self.assertEqual(rules["central_meridian_deg"], 0)
         self.assertIs(rules["wrap_longitude"], False)
         self.assertEqual(rules["earth_radius_km"], 6371.0088)
-        self.assertEqual(rules["proximity_range_km"], 41000)
+        self.assertEqual(rules["proximity_range_km"], 20000)
         # Independently project each capital with the log-tangent formula.
         # Rows are targets, columns are guesses. Keep the two map edges distinct.
         lat, lon = np.radians([(c["capital"]["lat"], c["capital"]["lon"]) for c in self.rows]).T
@@ -125,12 +130,14 @@ class FullHintsTests(unittest.TestCase):
         east = lon[:, None] - lon[None, :]
         north = y[:, None] - y[None, :]
         km = 6371.0088 * np.hypot(east, north)
-        score = np.clip(np.floor(100.5 - km / 410), 0, 99)
+        displayed_km = np.rint(km)
+        score = np.clip(np.floor((20000 - displayed_km) / 200 + 0.5), 1, 99)
+        score[displayed_km >= 20000] = 0
         np.fill_diagonal(score, 100)
         bearing = 90 - np.degrees(np.arctan2(north, east))
         sector = np.floor((bearing + 22.5) / 45) % 8
         np.fill_diagonal(sector, 8)
-        for key, expected in (("km", np.rint(km)), ("percent", score), ("bearing", sector)):
+        for key, expected in (("km", displayed_km), ("percent", score), ("bearing", sector)):
             np.testing.assert_array_equal(self.matrix[key], expected, err_msg=key)
             if key != "bearing":
                 np.testing.assert_array_equal(self.matrix[key], self.matrix[key].T)

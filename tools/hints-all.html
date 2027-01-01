@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1444 · База подсказок</title>
+<!--PROXIMITY-->
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -79,8 +80,6 @@ strong{display:block;font:20px/1.15 var(--serif)}
 small{color:var(--muted);font-size:13px}
 .arrow{font:21px/1 'Segoe UI Symbol',sans-serif;color:var(--gold)}
 .match td:nth-last-child(-n+3),.match .arrow{color:var(--green)}
-.score{justify-content:flex-end;gap:10px}
-.score i{display:block;height:4px;width:46px;background:linear-gradient(to right,#89ccb7 var(--pct),#354753 var(--pct));border-radius:4px}
 .tail{font-size:13px;color:var(--muted);padding:17px 0 28px;flex-wrap:wrap}
 .tail a,.details a,p a{text-decoration:underline;text-underline-offset:3px}
 #empty{padding:40px 10px;text-align:center}
@@ -99,7 +98,7 @@ p:last-child{margin-bottom:0}
 .details a{color:var(--gold)}
 #use{background:#e9c78e;color:#221c13;padding:12px 18px;font-size:14px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
 @media(max-width:1260px){
-  .wrap{width:96%}th,td{padding-inline:9px}.score i{display:none}.cell{gap:10px}
+  .wrap{width:96%}th,td{padding-inline:9px}.score{gap:5px}.cell{gap:10px}
   th{font-size:12px}td{font-size:14px}td:last-child,th:last-child{padding-right:12px}
   .filters{gap:10px}.field{gap:8px;padding-inline:12px}.select{padding:0}
   .origin label{padding-right:9px}.cell svg{width:42px}
@@ -267,7 +266,7 @@ function makeRow(c){
     db.sizes[c.size][lang],
     letter.length+(lang==='ru'?{one:' буква',few:' буквы',many:' букв'}[plural.select(letter.length)]:''),
     c.neighbors.map(n=>'<span title="'+n.km+' '+l.km+'">'+esc(n.names[lang])+'</span>').join(', '),
-    esc(letter.initial), '', '<span class="arrow"></span>', '<div class="score"><i></i><span></span></div>'
+    esc(letter.initial), '', '<span class="arrow"></span>', ''
   ];
   c.node.innerHTML=cells.map((value,i)=>'<td data-label="'+l.head[i]+'">'+value+'</td>').join('');
 }
@@ -277,9 +276,7 @@ function updateFeedback(c){
   c.node.className=c===source?'match':'';
   cells[5].textContent=numberFormats[lang].format(f.km)+' '+l.km;
   cells[6].firstElementChild.textContent=f.dir;
-  const score=cells[7].firstElementChild;
-  score.firstElementChild.style.setProperty('--pct',f.pct+'%');
-  score.lastElementChild.textContent=f.pct+'%';
+  cells[7].innerHTML=proximityBar(f.pct);
 }
 function filter(){
   const criteria=[(a,b)=>a.feedback.km-b.feedback.km,alpha,(a,b)=>b.area_px-a.area_px,

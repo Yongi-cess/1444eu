@@ -5,11 +5,22 @@ const game = $('#game'), input = $('#guess'), list = $('#suggestions');
 const palette = ['#70c7ba','#e19976','#9e9ae4','#e3bc71','#7eb2e1','#d783a2','#9fc87b','#ce9cde','#66c4e0','#ea8275','#81c9a1','#c4c67d'];
 const compass = ['E','SE','S','SW','W','NW','N','NE'];
 const total=database.countries.length;
+const proximityLimit=database.rules.proximity_range_km;
 const session=Storage1444.open(database,palette);
+const schedule=database.matrix?Daily1444.create(database):null;
+let worldViewer;
+let puzzle=null;
 $('#version').textContent=database.game;
 const text = {
   ru: {
     title:'Угадайте государство', date:'11 ноября 1444', rules:'Как играть', continue:'К игре',
+    modes:'Режим игры', free:'Свободная игра', daily:'Страна дня', until:'Новая через',
+    showWorld:'Показать на карте', worldTitle:'Карта мира', allAnswers:'Все ответы', wholeWorld:'Весь мир',
+    worldHelp:'Выберите страну в списке, чтобы приблизить её. Двигайте карту мышью или стрелками, меняйте масштаб колесом или клавишами + и −.',
+    targetLabel:'Загаданная страна', guessesLabel:'Ваши попытки', firstTry:'Угадано с первой попытки',
+    share:'Поделиться', copied:'Результат без ответа скопирован. Вставьте его в сообщение.',
+    manual:'Скопируйте результат вручную. Ответа в тексте нет.',
+    modeRules:'В свободной игре можно сыграть сколько угодно раз. В «Стране дня» у всех одна загадка и шесть попыток до 00:00 UTC. В конце можно поделиться результатом без ответа.',
     answer:'Ответить', next:'Следующая страна', lang:'English', guess:'Введите название страны', short:'Название страны',
     select:'Список стран', map:'Увеличить силуэт', close:'Закрыть', used:'Уже выбрано', empty:'Ничего не найдено',
     invalid:'Выберите страну из списка. Попытка сохранена.', duplicate:'Этот ответ уже был. Выберите другую страну.',
@@ -25,17 +36,24 @@ const text = {
     light:'Светлая тема', dark:'Тёмная тема', zoomIn:'Увеличить', zoomOut:'Уменьшить', fit:'Вписать целиком',
     intro:'Угадайте одно из '+total+' государств на 11 ноября 1444 года за шесть попыток.',
     unofficial:'Неофициальная игра по Europa Universalis IV',
-    saved:'Раунд, язык и тема сохраняются в этом браузере.',
+    saved:'Игра сохраняет прогресс каждого режима, язык и тему в этом браузере.',
     unsaved:'Сохранение недоступно. При обновлении страницы прогресс может пропасть.',
     steps:[
       'Нажмите на силуэт, чтобы увеличить его. Север сверху, цвет случайный. Видны все владения.',
       'Введите название на русском или английском. Выберите вариант из списка и нажмите «Ответить» или Enter. Повтор не тратит попытку.',
-      'Стрелка ведёт от выбранной столицы к загаданной по прямой на карте Меркатора, без перехода через край карты. Километры считаются в масштабе экватора. Чем ближе ответ, тем выше процент. Только верный ответ даёт 100 %.',
+      'Стрелка ведёт от выбранной столицы к загаданной по прямой на карте Меркатора, без перехода через край карты. Километры считаются в масштабе экватора. Близость растёт от оранжевого к зелёному. От '+proximityLimit.toLocaleString('ru')+' км — 0 %, при верном ответе — 100 %.',
       'Первые четыре ошибки откроют размер страны, длину названия, две страны с ближайшими столицами и первую букву. Буквы зависят от языка игры.'
     ]
   },
   en: {
     title:'Guess the country', date:'11 November 1444', rules:'How to play', continue:'Back to game',
+    modes:'Game mode', free:'Free play', daily:'Daily puzzle', until:'Next in',
+    showWorld:'Show on map', worldTitle:'World map', allAnswers:'All guesses', wholeWorld:'Full map',
+    worldHelp:'Select a country in the list to zoom in. Drag the map or use the arrow keys to pan. Zoom with the wheel or the + and − keys.',
+    targetLabel:'Target country', guessesLabel:'Your guesses', firstTry:'Correct on the first try',
+    share:'Share result', copied:'Spoiler-free result copied. Paste it into a message.',
+    manual:'Copy your result below. It contains no spoilers.',
+    modeRules:'Play unlimited rounds in Free play. The daily puzzle is the same for everyone, with six guesses until 00:00 UTC. Share your result at the end without revealing the answer.',
     answer:'Guess', next:'Next country', lang:'Русский', guess:'Enter a country name', short:'Country name',
     select:'List countries', map:'Enlarge silhouette', close:'Close', used:'Already guessed', empty:'No results',
     invalid:'Choose a country from the list. No attempt used.', duplicate:'Already guessed. Try a different country.',
@@ -50,12 +68,12 @@ const text = {
     light:'Light theme', dark:'Dark theme', zoomIn:'Zoom in', zoomOut:'Zoom out', fit:'Fit to view',
     intro:'Guess one of '+total+' countries as of 11 November 1444 in six attempts.',
     unofficial:'An unofficial game inspired by Europa Universalis IV',
-    saved:'This browser saves your round, language and theme.',
+    saved:'This browser saves each mode’s progress, your language and theme.',
     unsaved:'Browser storage is unavailable. You may lose progress on reload.',
     steps:[
       'Select the silhouette to zoom in. North is up, colours are random and all territories are included.',
       'Start typing an English name. Click a suggestion or use ↑ ↓, then press Guess or Enter. Repeated guesses cost no attempts.',
-      'The arrow points from your capital to the target on a Mercator map. Distance follows a straight line at the equatorial scale, without wrapping around the edges. Closer guesses score higher. Only the correct answer earns 100%.',
+      'The arrow points from your capital to the target on a Mercator map. Distance follows a straight line at the equatorial scale, without wrapping around the edges. The bar goes from orange to green as you get closer. Guesses at least '+proximityLimit.toLocaleString('en')+' km away score 0%. Only the correct answer earns 100%.',
       'The first four misses reveal size, name length, the two countries with the nearest capitals and the initial. Letters follow the language of the game.'
     ]
   }
@@ -98,8 +116,8 @@ function theme(light){
   $('#theme').innerHTML=icon(light?'moon':'sun');
   label('#theme',light?t().dark:t().light);
 }
-function save(){
-  const saved=session.write(round,paints,lang,document.documentElement.classList.contains('light'));
+function save(changes={round,paints,day:puzzle?.day,mode:game.dataset.mode}){
+  const saved=session.write(changes);
   $('#saveState').textContent=saved?t().saved:t().unsaved;
   $('#storageWarning').hidden=saved;
   $('#storageWarning').textContent=saved?'':t().unsaved;
@@ -114,9 +132,11 @@ function translate(){
   $('#lang span').textContent=lang==='ru'?'EN':'RU';
   for(const [sel,key] of Object.entries({
     '#lang':'lang','#help':'rules','#options':'select','#openMap':'map',
-    '#fit':'fit','#more':'zoomIn','#less':'zoomOut','#zoom .close':'close','#rules .close':'close'
+    '#fit':'fit','#more':'zoomIn','#less':'zoomOut','#zoom .close':'close','#rules .close':'close',
+    '#world .close':'close','#worldPlus':'zoomIn','#worldMinus':'zoomOut','#worldMap':'worldTitle'
   })) label(sel,t()[key]);
   $('#zoom').setAttribute('aria-label',t().map);
+  $('#modes').setAttribute('aria-label',t().modes);
   list.setAttribute('aria-label',t().select);
   $('#history').setAttribute('aria-label',t().yourGuess);
   $('#steps').innerHTML=t().steps.map(s=>'<li>'+s+'</li>').join('');
@@ -146,12 +166,29 @@ function render(lastUnlocked=4,submitted=false){
   const count=round.guesses.length;
   const won=round.status==='won';
   game.dataset.status=round.status;
+  game.dataset.mode=puzzle?'daily':'free';
+  $('#freeMode').setAttribute('aria-pressed',String(!puzzle));
+  $('#dailyMode').setAttribute('aria-pressed',String(!!puzzle));
+  $('#dailyInfo').hidden=!puzzle;
+  if(puzzle){
+    const date=$('#puzzleDate');
+    date.dateTime=puzzle.day;
+    date.textContent=new Date(puzzle.day).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',
+      {timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+    $('#countdown').textContent=puzzle.remaining;
+  }
   $('#progress span').textContent=playing()?t().attempt(count+1):t().done(count);
   $('.pips').innerHTML=Array.from({length:6},(_,i)=>
     '<i class="'+(won&&i===count-1?'win':i<count?'used':'')+'"></i>').join('');
   hints(lastUnlocked);
   $('#answer').hidden=!playing();
   $('#result').hidden=playing();
+  $('#openWorld').hidden=playing() || !database.world;
+  $('#next').hidden=!!puzzle;
+  $('#dailyActions').hidden=!puzzle;
+  $('#shareStatus').textContent='';
+  $('#shareText').hidden=true;
+  $('#shareText').value='';
   $('#result').classList.toggle('new',submitted&&!playing());
   $('#summary').innerHTML=playing()?'':'<div class="outcome">'+(won?t().won+' · '+count+'/6':t().lost)+'</div>'+
      '<strong>'+round.target.names[lang]+'</strong><div>'+t().capital+' — '+round.target.capital.names[lang]+'</div>';
@@ -164,13 +201,16 @@ function render(lastUnlocked=4,submitted=false){
       '<span class="country"><i class="dot" style="--dot:'+paint(country.tag)+'"></i><span>'+country.names[lang]+'</span></span>'+
       '<span class="dist">'+number(km)+' '+t().km+'</span>'+
       '<span class="direction" role="img" aria-label="'+(correct?t().hit:t().directions[d]||'–')+'">'+arrow+'</span>'+
-      '<span class="score"><i style="--value:'+proximity+'%"></i>'+proximity+'%</span></li>';
+      proximityBar(proximity)+'</li>';
   }).join('');
   $('#note').textContent=count?t().note:t().caption;
 }
-function start(restored=null){
+function start(restored=null,today=null,activate=true){
   const previous=round?.target.tag;
-  round=window.gameRound=restored?.round??Round1444.create(database,{previous});
+  if($('#zoom').open)$('#zoom').close();
+  if($('#world').open)$('#world').close();
+  puzzle=today;
+  round=window.gameRound=restored?.round??Round1444.create(database,{previous,target:today?.target});
   paints=restored?.paints??Object.create(null);
   const usedPaints=new Set(Object.values(paints));
   available=palette.filter(color=>!usedPaints.has(color));
@@ -185,14 +225,74 @@ function start(restored=null){
   $('#feedback').textContent='';
   hideList();
   render();
-  save();
+  if(activate)save();
+  else if(!restored)save({round,paints,day:puzzle.day});
   game.classList.remove('fresh');
   requestAnimationFrame(()=>game.classList.add('fresh'));
-  if(previous){
-    window.scrollTo(0,0);
-    if(matchMedia('(pointer:fine)').matches) input.focus({preventScroll:true});
-  }
+  if(previous && activate)window.scrollTo(0,0);
 }
+
+// Check the date on interaction too. Background tabs can sleep through midnight.
+function refreshRound(sync=false){
+  if(puzzle){
+    const today=schedule.at();
+    if(today.day!==puzzle.day){
+      start(session.read(today).daily,today,false);
+      window.scrollTo(0,0);
+      return true;
+    }
+    puzzle=today;
+    $('#countdown').textContent=today.remaining;
+  }
+  if(sync){
+    const saved=session.read(puzzle)[game.dataset.mode];
+    if(saved && (saved.round.target!==round.target || saved.round.guesses.length!==round.guesses.length ||
+       saved.round.guesses.some((g,i)=>g.country!==round.guesses[i].country))){
+      start(saved,puzzle,false);
+      return true;
+    }
+  }
+  return false;
+}
+
+function chooseMode(mode){
+  if(mode===game.dataset.mode)return refreshRound(true);
+  const today=mode==='daily'?schedule.at():null;
+  start(session.read(today)[mode],today);
+  // An explicit choice takes precedence over a previously opened share link.
+  if(location.hash!=='#'+mode)history.replaceState(null,'','#'+mode);
+}
+
+function shareResult(){
+  const score=round.status==='won'?round.guesses.length:'X';
+  const tiles=Array.from({length:6},(_,i)=>{
+    const guess=round.guesses[i];
+    if(!guess)return '⬜';
+    if(guess.country===round.target)return '✅';
+    return ['🟧','🟨','🟢','🟩'][proximityBand(guess.proximity)];
+  });
+  return ['1444 · '+t().daily+' · '+puzzle.day,tiles.join('')+' '+score+'/6','https://1444eu.com/#daily'].join('\n');
+}
+$('#share').onclick=async()=>{
+  if(!puzzle || refreshRound(true) || playing())return;
+  const current=round, locale=lang, message=shareResult();
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(message);
+    copied=true;
+  }catch{
+    // Local files and some browsers require a manual copy.
+  }
+  if(current!==round || locale!==lang)return;
+  $('#shareStatus').textContent=copied?t().copied:t().manual;
+  const box=$('#shareText');
+  box.hidden=copied;
+  if(!copied){
+    box.value=message;
+    box.focus();
+    box.select();
+  }
+};
 
 function hideList(){
   list.hidden=true;
@@ -307,7 +407,7 @@ window.addEventListener('scroll',()=>positionList(),{passive:true});
 input.addEventListener('focus',()=>requestAnimationFrame(()=>positionList(true)));
 $('#answer').onsubmit=e=>{
   e.preventDefault();
-  if(!playing())return;
+  if(refreshRound(true) || !playing())return;
   const tag=cursor>=0?suggestions[cursor].tag:selected?.tag??round.resolve(input.value);
   const previous=round.unlocked;
   const result=round.submit(tag);
@@ -324,7 +424,7 @@ $('#answer').onsubmit=e=>{
   if(matchMedia('(pointer:coarse)').matches)input.blur();
   render(previous,true);
   save();
-  if(!playing())$('#next').focus({preventScroll:true});
+  if(!playing())$(puzzle?'#share':'#next').focus({preventScroll:true});
   else if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
   const recent=$('#history').lastElementChild;
   // Keep the new clue and search field on screen, even during long rounds.
@@ -335,15 +435,22 @@ $('#answer').onsubmit=e=>{
     }
   });
 };
-$('#next').onclick=()=>start();
+$('#next').onclick=()=>{
+  if(puzzle || refreshRound(true) || playing())return;
+  start();
+  if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+};
 $('#lang').onclick=()=>{
+  refreshRound(true);
   lang=lang==='ru'?'en':'ru';
   if(selected)input.value=selected.names[lang];
-  hideList();translate();render();save();
+  hideList();translate();render();save({lang});
 };
 $('#theme').onclick=()=>{
-  theme(!document.documentElement.classList.contains('light'));
-  save();
+  refreshRound(true);
+  const light=!document.documentElement.classList.contains('light');
+  theme(light);
+  save({light});
 };
 $('#help').onclick=()=>{
   $('#rules').showModal();
@@ -373,6 +480,11 @@ function zoomTo(value,x=0,y=0){
   pan.style.cursor=scale===1?'zoom-in':drag?'grabbing':'grab';
 }
 $('#openMap').onclick=()=>{$('#zoom').showModal();zoomTo(1)};
+$('#openWorld').onclick=()=>{
+  if(!database.world || refreshRound(true) || playing())return;
+  worldViewer??=World1444.create(database,shapes);
+  worldViewer.open(round,paints,lang,t());
+};
 $('#more').onclick=()=>zoomTo(scale*2);
 $('#less').onclick=()=>zoomTo(scale/2);
 $('#fit').onclick=()=>zoomTo(1);
@@ -414,9 +526,20 @@ pan.onpointerup=e=>{
   zoomTo(click?(scale>1?1:2):scale,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
 };
 pan.onpointercancel=()=>{drag=null};
-const restored=session.read();
-if(restored){
-  lang=restored.lang;
-  document.documentElement.classList.toggle('light',restored.light);
+const today=schedule?.at();
+const restored=session.read(today);
+lang=restored.lang;
+document.documentElement.classList.toggle('light',restored.light);
+const linkedMode=()=>location.hash==='#daily'?'daily':location.hash==='#free'?'free':null;
+if(schedule){
+  $('#modes').hidden=$('#modeRules').hidden=false;
+  $('#freeMode').onclick=$('#backToFree').onclick=()=>chooseMode('free');
+  $('#dailyMode').onclick=()=>chooseMode('daily');
+  window.addEventListener('hashchange',()=>chooseMode(linkedMode()??'free'));
+  window.addEventListener('storage',e=>{if(e.key===session.key)refreshRound(true)});
+  window.addEventListener('focus',()=>refreshRound(true));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRound(true)});
+  setInterval(()=>refreshRound(),1000);
 }
-margins();translate();start(restored);
+const mode=schedule?(linkedMode()??restored.mode):'free';
+margins();translate();start(restored[mode],mode==='daily'?today:null);

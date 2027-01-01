@@ -160,7 +160,7 @@ async function desktopKeys(browser, url) {
   await key('Enter');
   assert(await page.isVisible('#rules'));
   await key('Escape');
-  for(const id of ['lang','theme','openMap']){
+  for(const id of ['lang','theme','freeMode','dailyMode','openMap']){
     await key('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.id), id);
   }
