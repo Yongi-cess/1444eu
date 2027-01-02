@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0e151d">
-<meta name="description" content="Угадайте государство Europa Universalis IV по силуэту на 11 ноября 1444 года. Шесть попыток и четыре подсказки.">
+<meta name="description" content="Guess the Europa Universalis IV country from its silhouette on 11 November 1444. Six guesses and four hints.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e151d'/%3E%3Cg stroke='%23e4c185'%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Cpath fill='%23e4c185' d='M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%230e151d'/%3E%3C/svg%3E">
-<title>1444 · Угадайте государство</title>
+<title>1444 · Guess the country</title>
 <!--PROXIMITY-->
 <style>/*STYLE*/
 /*WORLD_STYLE*/</style>
@@ -24,6 +24,9 @@
     <circle r="3.7" fill="var(--bg)" stroke="currentColor"/><circle r="1.7" fill="currentColor"/>
   </symbol>
   <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14M12 17v.1"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M13 2c1 6-7 7-5 12-2-1-3-3-3-4a8 8 0 1 0 14 0C18 7 15 4 13 2Z"/><path d="M10 21c-3-4 2-6 3-9 3 4 3 7 1 9"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v3c0 2-2 3-4 3h8c-2 0-4-1-4-3"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9H21M3 15H21"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z"/></symbol>
@@ -53,12 +56,13 @@
   <div class="brand"><svg aria-hidden="true"><use href="#rose"/></svg>1444<span>Europa Universalis IV</span></div>
   <nav>
    <button id="help" aria-haspopup="dialog"><svg class="ic"><use href="#question"/></svg><span data-i="rules"></span></button>
-   <button id="lang"><svg class="ic"><use href="#globe"/></svg><span>EN</span></button>
+   <button id="openStats" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#bars"/></svg><span data-i="statistics"></span></button>
+   <button id="lang"><svg class="ic"><use href="#globe"/></svg><span>RU</span></button>
    <button class="roundBtn" id="theme"></button>
   </nav>
-  <div id="modes" role="group" hidden>
-   <button id="freeMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
+  <div id="modes" class="modeSwitch" role="group" hidden>
    <button id="dailyMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="daily"></span></button>
+   <button id="freeMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
   </div>
  </div>
 </header>
@@ -121,6 +125,32 @@
  <button class="action close" data-i="continue"></button>
  <p class="sources"><span data-i="unofficial"></span><br><span id="version"></span> · <a href="https://www.geonames.org/export/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
 </dialog>
+<dialog id="stats" aria-labelledby="statsTitle">
+ <div class="dialogBar">
+  <h2 id="statsTitle" data-i="statistics"></h2>
+  <button class="roundBtn close"><svg class="ic" aria-hidden="true"><use href="#cross"/></svg></button>
+ </div>
+ <div id="statsModes" class="modeSwitch" role="group" hidden>
+  <button id="statsDaily" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="daily"></span></button>
+  <button id="statsFree" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
+ </div>
+ <div id="statsBody" aria-live="polite" aria-atomic="true">
+  <dl class="statsTotals">
+   <div><dt data-i="played"></dt><dd id="statPlayed"></dd></div>
+   <div><dt data-i="wins"></dt><dd id="statWins"></dd></div>
+   <div><dt data-i="winRate"></dt><dd id="statRate"></dd></div>
+  </dl>
+  <dl class="statsStreaks">
+   <div><dt><svg class="ic" aria-hidden="true"><use href="#flame"/></svg><span data-i="streak"></span></dt><dd id="statStreak"></dd></div>
+   <div><dt><svg class="ic" aria-hidden="true"><use href="#trophy"/></svg><span data-i="bestStreak"></span></dt><dd id="statBest"></dd></div>
+  </dl>
+  <p id="streakRule"></p>
+  <h3 id="distributionTitle" data-i="distribution"></h3>
+  <ol id="distribution" aria-labelledby="distributionTitle"></ol>
+  <p id="statsEmpty" hidden></p>
+ </div>
+ <div id="statsStorage"></div>
+</dialog>
 <dialog id="world" aria-labelledby="worldTitle">
  <div class="dialogBar">
   <h2 id="worldTitle" data-i="worldTitle"></h2>
@@ -160,6 +190,7 @@
 </dialog>
 <script>/*RULES*/</script>
 <script>/*DAILY*/</script>
+<script>/*STATS*/</script>
 <script>/*STORAGE*/</script>
 <script>/*WORLD*/</script>
 <script>

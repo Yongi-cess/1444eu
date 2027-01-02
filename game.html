@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0e151d">
-<meta name="description" content="Угадайте государство Europa Universalis IV по силуэту на 11 ноября 1444 года. Шесть попыток и четыре подсказки.">
+<meta name="description" content="Guess the Europa Universalis IV country from its silhouette on 11 November 1444. Six guesses and four hints.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e151d'/%3E%3Cg stroke='%23e4c185'%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Cpath fill='%23e4c185' d='M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%230e151d'/%3E%3C/svg%3E">
-<title>1444 · Угадайте государство</title>
+<title>1444 · Guess the country</title>
 <style>
 /* Shared by the game and both offline hint tables. */
 .score{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;
@@ -73,13 +73,14 @@ nav{gap:24px}
 nav button{gap:8px;min-height:40px;font-size:14px;font-weight:500}
 nav .ic,.dialogBar .ic,time .ic,.foot .ic{color:var(--gold)}
 nav button:hover{color:var(--gold)}
-#modes{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px;
+#modes{position:absolute;left:50%;transform:translateX(-50%)}
+.modeSwitch{display:flex;gap:3px;padding:3px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel)}
-#modes button{display:flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;min-width:145px;
+.modeSwitch button{display:flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;min-width:145px;
  min-height:36px;padding:0 15px;border-radius:7px;color:var(--muted);font-size:14px;font-weight:500}
-#modes .ic{width:18px;height:18px}
-#modes button:hover{color:var(--ink)}
-#modes [aria-pressed=true]{color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--panel));
+.modeSwitch .ic{width:18px;height:18px}
+.modeSwitch button:hover{color:var(--ink)}
+.modeSwitch [aria-pressed=true]{color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--panel));
  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 44%,transparent)}
 .roundBtn{display:grid;place-items:center;width:39px;height:39px;color:var(--gold);
  border:1px solid var(--line);border-radius:50%;transition:background .18s,border-color .18s}
@@ -209,6 +210,34 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
 #saveState{border-top:1px solid var(--line);padding:13px 0 16px;font-size:13px;color:var(--muted)}
 .sources{margin:14px 0 0;text-align:center;color:var(--muted);font-size:12px}
 .sources a{color:inherit;text-underline-offset:2px}
+#stats{width:min(94vw,494px);font-variant-numeric:tabular-nums}
+#statsModes{margin-top:20px;background:color-mix(in srgb,var(--bg) 62%,var(--panel))}
+#statsModes button{flex:1;min-width:0;padding-inline:4px}
+#statsBody dl{display:grid;margin:0}
+#statsBody dd{margin:0;font:normal 32px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#statsBody dt{color:var(--muted);font-size:14px}
+.statsTotals{grid-template-columns:repeat(3,1fr);padding:22px 0}
+.statsTotals>div{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.statsTotals>div+div{border-left:1px solid var(--line)}
+#statRate{color:var(--good)}
+.statsStreaks{grid-template-columns:1fr 1fr;gap:10px}
+.statsStreaks>div,.statsStreaks dt{display:flex;align-items:center;gap:8px}
+.statsStreaks>div{justify-content:space-between;border:1px solid var(--line);border-radius:9px;
+ padding:12px 14px;background:color-mix(in srgb,var(--grid) 5%,var(--panel))}
+#stats .statsStreaks dd{font-size:24px;color:var(--gold)}
+#stats .statsStreaks dt{color:var(--ink)}
+.statsStreaks .ic{color:var(--gold)}
+#streakRule,#statsStorage,#statsEmpty{color:var(--muted);font-size:13px;line-height:1.5}
+#streakRule{margin:10px 0 20px}
+#distributionTitle{margin:0 0 12px;font:normal 21px/1.25 var(--serif)}
+#distribution{padding:0;margin:0;list-style:none;display:grid;gap:7px;font-size:14px}
+#distribution li{display:grid;grid-template-columns:1.5em 1fr minmax(3ch,auto);align-items:center;gap:8px}
+#distribution span{text-align:center;color:var(--muted)}
+#distribution strong{text-align:right;font-weight:600}
+#distribution div{height:12px;border-radius:3px;background:color-mix(in srgb,var(--line) 65%,var(--panel))}
+#distribution i{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+#statsEmpty{padding:18px 12px;text-align:center;border-radius:9px;border:1px dashed var(--line);margin:0}
+#statsStorage{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
 #zoom{height:min(90dvh,950px);width:min(94vw,1300px);padding:0;overflow:hidden}
 #zoom .close{position:absolute;right:14px;top:14px;z-index:1;background:var(--bg)}
 #pan{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
@@ -226,8 +255,10 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  .chart{height:35vh;min-height:200px}.hint{min-height:50px}.field,.action{min-height:46px;height:46px}
 }
 @media(max-width:1260px){.brand span{display:none}}
-@media(max-width:960px){#help span{display:none}nav{gap:12px}#help{width:40px;justify-content:center}}
-@media(max-width:760px){
+@media(max-width:1160px){
+ #help span,#openStats span{display:none}nav{gap:12px}#help,#openStats{width:40px;justify-content:center}
+}
+@media(max-width:810px){
  .bar:has(#modes:not([hidden])){flex-wrap:wrap;height:auto;min-height:62px;padding:11px 0 12px;row-gap:11px}
  #modes{position:static;transform:none;width:100%}
  #modes button{flex:1;min-width:0;min-height:38px;padding:0 5px}
@@ -255,7 +286,13 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  .field{gap:7px;padding-left:10px}.field>.ic{width:17px}#options{width:32px}.action{font-size:14px;min-width:0;padding:0 17px}
  #submit .ic{display:none}form{gap:7px;position:relative}.foot{font-size:12px;padding-top:13px}
  .field{position:static}#suggestions>div{flex-wrap:wrap}
- #rules{padding:16px;font-size:14px}.dialogBar h2{font-size:27px}#intro{font-size:18px}
+ #rules,#stats{padding:16px;font-size:14px}.dialogBar h2{font-size:27px}#intro{font-size:18px}
+ #statsModes{margin-top:12px}.statsTotals{padding:16px 0}
+ #statsBody dt{font-size:13px}#statsBody dd{font-size:28px}
+ .statsStreaks{gap:7px}.statsStreaks>div{padding:10px;gap:4px}
+ .statsStreaks dt{gap:5px}.statsStreaks .ic{width:17px}
+ #streakRule{margin:9px 0 14px}#statsStorage{padding-top:10px;margin-top:14px}
+ #distribution{gap:5px}#distributionTitle{font-size:19px;margin-bottom:8px}
  #result{flex-wrap:wrap;padding:12px 14px;gap:12px}.seal svg{width:41px;height:41px}
  #next,#dailyActions{width:100%}#summary strong{font-size:22px}#summary div{font-size:13px}#summary .outcome{font-size:11px}
  #dailyActions{grid-template-columns:1fr 1fr;gap:7px}#share{padding:0 5px;gap:7px}
@@ -268,7 +305,12 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  #terrain{display:none}
 }
 @media(max-width:390px){
- #modes button{gap:6px;font-size:13px}
+ nav{gap:4px}
+ .modeSwitch button{gap:5px;font-size:13px}
+ #statsModes button{font-size:12px}
+ .statsStreaks>div{flex-direction:column;justify-content:center;gap:5px;padding:9px 4px}
+ #statsBody dt{font-size:12px}#statsBody dd{font-size:25px}
+ #streakRule,#statsStorage{font-size:12px}
  #dailyInfo{font-size:12px;gap:7px}.timer{gap:5px;padding-left:7px}.timer .ic,#backToFree .ic{display:none}
  #backToFree,#share{font-size:13px}
  .pips{display:none}.hint{gap:5px}.hint span{font-size:12px}.hint strong{font-size:15px}
@@ -387,6 +429,9 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
     <circle r="3.7" fill="var(--bg)" stroke="currentColor"/><circle r="1.7" fill="currentColor"/>
   </symbol>
   <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14M12 17v.1"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M13 2c1 6-7 7-5 12-2-1-3-3-3-4a8 8 0 1 0 14 0C18 7 15 4 13 2Z"/><path d="M10 21c-3-4 2-6 3-9 3 4 3 7 1 9"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v3c0 2-2 3-4 3h8c-2 0-4-1-4-3"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9H21M3 15H21"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z"/></symbol>
@@ -416,12 +461,13 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
   <div class="brand"><svg aria-hidden="true"><use href="#rose"/></svg>1444<span>Europa Universalis IV</span></div>
   <nav>
    <button id="help" aria-haspopup="dialog"><svg class="ic"><use href="#question"/></svg><span data-i="rules"></span></button>
-   <button id="lang"><svg class="ic"><use href="#globe"/></svg><span>EN</span></button>
+   <button id="openStats" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#bars"/></svg><span data-i="statistics"></span></button>
+   <button id="lang"><svg class="ic"><use href="#globe"/></svg><span>RU</span></button>
    <button class="roundBtn" id="theme"></button>
   </nav>
-  <div id="modes" role="group" hidden>
-   <button id="freeMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
+  <div id="modes" class="modeSwitch" role="group" hidden>
    <button id="dailyMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="daily"></span></button>
+   <button id="freeMode" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
   </div>
  </div>
 </header>
@@ -483,6 +529,32 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  <div id="saveState"></div>
  <button class="action close" data-i="continue"></button>
  <p class="sources"><span data-i="unofficial"></span><br><span id="version"></span> · <a href="https://www.geonames.org/export/" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+</dialog>
+<dialog id="stats" aria-labelledby="statsTitle">
+ <div class="dialogBar">
+  <h2 id="statsTitle" data-i="statistics"></h2>
+  <button class="roundBtn close"><svg class="ic" aria-hidden="true"><use href="#cross"/></svg></button>
+ </div>
+ <div id="statsModes" class="modeSwitch" role="group" hidden>
+  <button id="statsDaily" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span data-i="daily"></span></button>
+  <button id="statsFree" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#infinity"/></svg><span data-i="free"></span></button>
+ </div>
+ <div id="statsBody" aria-live="polite" aria-atomic="true">
+  <dl class="statsTotals">
+   <div><dt data-i="played"></dt><dd id="statPlayed"></dd></div>
+   <div><dt data-i="wins"></dt><dd id="statWins"></dd></div>
+   <div><dt data-i="winRate"></dt><dd id="statRate"></dd></div>
+  </dl>
+  <dl class="statsStreaks">
+   <div><dt><svg class="ic" aria-hidden="true"><use href="#flame"/></svg><span data-i="streak"></span></dt><dd id="statStreak"></dd></div>
+   <div><dt><svg class="ic" aria-hidden="true"><use href="#trophy"/></svg><span data-i="bestStreak"></span></dt><dd id="statBest"></dd></div>
+  </dl>
+  <p id="streakRule"></p>
+  <h3 id="distributionTitle" data-i="distribution"></h3>
+  <ol id="distribution" aria-labelledby="distributionTitle"></ol>
+  <p id="statsEmpty" hidden></p>
+ </div>
+ <div id="statsStorage"></div>
 </dialog>
 <dialog id="world" aria-labelledby="worldTitle">
  <div class="dialogBar">
@@ -705,7 +777,95 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
   if (typeof module !== 'undefined') module.exports = globalThis.Daily1444;
 })();
 </script>
-<script>// Persist only the choices. Replay them through the game rules to restore the result.
+<script>// Compact per-mode totals. No country names, guesses or game history are stored.
+(() => {
+  'use strict';
+  const DAY = 86400000;
+  const RECENT_IDS = 8;
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  const validId = id => typeof id === 'string' && id.length > 0 && id.length <= 128;
+  const wins = row => row.distribution.reduce((a, b) => a + b, 0);
+
+  function validDay(day) {
+    if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const time = Date.parse(day);
+    return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === day;
+  }
+
+  function empty() {
+    return {played:0, streak:0, best:0, distribution:[0, 0, 0, 0, 0, 0]};
+  }
+
+  // Recover the two modes independently and never mutate the supplied record.
+  function read(raw, mode) {
+    const row = raw?.[mode];
+    if (!row || !Array.isArray(row.distribution) || row.distribution.length !== 6) return null;
+    const {played, streak, best} = row;
+    const distribution = [...row.distribution];
+    if (![played, streak, best, ...distribution].every(count) || !played) return null;
+    const won = wins(row);
+    if (streak > best || best > won || won > played || (best === 0) !== (won === 0)) return null;
+    const data = {played, streak, best, distribution};
+    if (mode === 'daily' && validDay(row.lastDay)) return {...data, lastDay:row.lastDay};
+    if (mode === 'free' && Array.isArray(row.recent) && row.recent.length > 0
+        && row.recent.length <= RECENT_IDS && [...row.recent].every(validId)) {
+      return {...data, recent:[...row.recent]};
+    }
+    return null;
+  }
+
+  function record(raw, mode, result) {
+    const data = {};
+    for (const key of ['daily', 'free']) {
+      const saved = read(raw, key);
+      if (saved) data[key] = saved;
+    }
+    const {status, attempts, day, id} = result ?? {};
+    if (mode !== 'daily' && mode !== 'free') return data;
+    const win = status === 'won' && Number.isInteger(attempts) && attempts >= 1 && attempts <= 6;
+    const loss = status === 'lost' && attempts === 6;
+    if (!win && !loss) return data;
+
+    const row = data[mode] ?? empty();
+    if (row.played === Number.MAX_SAFE_INTEGER) return data;
+    if (mode === 'daily') {
+      // ISO dates sort chronologically, including across UTC year boundaries.
+      if (!validDay(day) || (row.lastDay && day <= row.lastDay)) return data;
+      if (row.lastDay && Date.parse(day) - Date.parse(row.lastDay) > DAY) row.streak = 0;
+      row.lastDay = day;
+    } else {
+      // An older tab may finish saving after the next free round has ended.
+      if (!validId(id) || row.recent?.includes(id)) return data;
+      row.recent = [id, ...(row.recent ?? [])].slice(0, RECENT_IDS);
+    }
+    row.played++;
+    if (win) {
+      row.distribution[attempts - 1]++;
+      row.streak++;
+      row.best = Math.max(row.best, row.streak);
+    } else {
+      row.streak = 0;
+    }
+    data[mode] = row;
+    return data;
+  }
+
+  function summary(raw, mode, today) {
+    const row = read(raw, mode) ?? empty();
+    const {played, streak, best, distribution} = row;
+    const won = wins(row);
+    // Keep yesterday's streak until the player loses or misses a full UTC day.
+    const missed = mode === 'daily' && row.lastDay && validDay(today)
+      && Date.parse(today) - Date.parse(row.lastDay) > DAY;
+    return {played, wins:won, winRate:played ? Math.round(100 * won / played) : 0,
+      streak:missed ? 0 : streak, best, distribution};
+  }
+
+  globalThis.Stats1444 = Object.freeze({record, summary});
+  if (typeof module !== 'undefined') module.exports = globalThis.Stats1444;
+})();
+</script>
+<script>// Replay current rounds from choices. Store only aggregates for past results.
 (() => {
   'use strict';
   function open(db, palette, getStorage = () => globalThis.localStorage) {
@@ -723,7 +883,7 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
       } catch {
         // A missing or malformed record can be replaced on the next save.
       }
-      return {catalog,lang:'ru',light:false};
+      return {catalog,lang:'en',light:false};
     }
 
     function replay(data) {
@@ -742,7 +902,8 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
       }
       const paints = Object.create(null);
       tags.forEach((tag, i) => { paints[tag] = data.colors[i] });
-      return {round, paints};
+      const id = typeof data.freeId === 'string' && data.freeId.length <= 128 ? data.freeId : null;
+      return {round, paints, id};
     }
 
     function read(today) {
@@ -751,14 +912,13 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
         ? replay(data.daily) : null;
       return {
         free: replay(data), daily,
-        mode: today && data.mode === 'daily' ? 'daily' : 'free',
-        lang: data.lang === 'en' ? 'en' : 'ru', light: data.light === true
+        lang: data.lang === 'ru' ? 'ru' : 'en', light: data.light === true
       };
     }
 
     // Merge only the changed fields. A background tab must not roll back
     // the other mode, the active tab's preferences or its latest guesses.
-    function write({round, paints, day, ...preferences}) {
+    function write({round, paints, day, freeId, completed, ...preferences}) {
       const data = load();
       if (round) {
         const target = round.target.tag;
@@ -766,7 +926,14 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
         const colors = tagsForColors(target, guesses).map(tag => paints[tag]);
         // The v1 free round remains at the top level.
         if (day) data.daily = {day, target, guesses, colors};
-        else Object.assign(data, {target, guesses, colors});
+        else Object.assign(data, {target, guesses, colors, freeId});
+        // Save the final guess and its statistics in the same write. Replaying a
+        // finished round, even one from a previous release, never scores it again.
+        if (completed) {
+          data.stats = Stats1444.record(data.stats, day ? 'daily' : 'free', {
+            id: freeId, day, status: round.status, attempts: guesses.length
+          });
+        }
       }
       Object.assign(data, preferences);
       try {
@@ -779,7 +946,11 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
       }
     }
 
-    return {key, read, write};
+    function stats(mode, today) {
+      return Stats1444.summary(load().stats, mode, today);
+    }
+
+    return {key, read, write, stats};
   }
 
   globalThis.Storage1444 = Object.freeze({open});
@@ -1268,7 +1439,16 @@ const text = {
     targetLabel:'Загаданная страна', guessesLabel:'Ваши попытки', firstTry:'Угадано с первой попытки',
     share:'Поделиться', copied:'Результат без ответа скопирован. Вставьте его в сообщение.',
     manual:'Скопируйте результат вручную. Ответа в тексте нет.',
-    modeRules:'В свободной игре можно сыграть сколько угодно раз. В «Стране дня» у всех одна загадка и шесть попыток до 00:00 UTC. В конце можно поделиться результатом без ответа.',
+    modeRules:'В «Стране дня» у всех одна загадка и шесть попыток до 00:00 UTC. В конце можно поделиться результатом без ответа. В свободной игре можно сыграть сколько угодно раз.',
+    statistics:'Статистика', played:'Сыграно', wins:'Победы', winRate:'Доля побед',
+    streak:'Серия побед', bestStreak:'Рекорд', distribution:'Победы по попыткам',
+    dailyStreak:'Побеждайте каждый день до 00:00 UTC. Поражение или пропуск дня прерывает серию.',
+    freeStreak:'Серия растёт с каждой победой подряд. Между раундами можно делать перерывы.',
+    statsFirst:'Завершите первый раунд, чтобы увидеть статистику.',
+    statsNoWins:'После первой победы здесь появится распределение по попыткам.',
+    statsLocal:'Статистика хранится только в этом браузере.',
+    statsTemporary:'Хранилище недоступно. Статистика сохранится только до перезагрузки.',
+    bucket:(n,wins)=>'Попытка '+n+'. Побед — '+number(wins),
     answer:'Ответить', next:'Следующая страна', lang:'English', guess:'Введите название страны', short:'Название страны',
     select:'Список стран', map:'Увеличить силуэт', close:'Закрыть', used:'Уже выбрано', empty:'Ничего не найдено',
     invalid:'Выберите страну из списка. Попытка сохранена.', duplicate:'Этот ответ уже был. Выберите другую страну.',
@@ -1284,7 +1464,7 @@ const text = {
     light:'Светлая тема', dark:'Тёмная тема', zoomIn:'Увеличить', zoomOut:'Уменьшить', fit:'Вписать целиком',
     intro:'Угадайте одно из '+total+' государств на 11 ноября 1444 года за шесть попыток.',
     unofficial:'Неофициальная игра по Europa Universalis IV',
-    saved:'Игра сохраняет прогресс каждого режима, язык и тему в этом браузере.',
+    saved:'Игра сохраняет прогресс и статистику каждого режима, язык и тему в этом браузере.',
     unsaved:'Сохранение недоступно. При обновлении страницы прогресс может пропасть.',
     steps:[
       'Нажмите на силуэт, чтобы увеличить его. Север сверху, цвет случайный. Видны все владения.',
@@ -1301,7 +1481,16 @@ const text = {
     targetLabel:'Target country', guessesLabel:'Your guesses', firstTry:'Correct on the first try',
     share:'Share result', copied:'Spoiler-free result copied. Paste it into a message.',
     manual:'Copy your result below. It contains no spoilers.',
-    modeRules:'Play unlimited rounds in Free play. The daily puzzle is the same for everyone, with six guesses until 00:00 UTC. Share your result at the end without revealing the answer.',
+    modeRules:'The daily puzzle is the same for everyone, with six guesses until 00:00 UTC. Share your result at the end without revealing the answer. Play unlimited rounds in Free play.',
+    statistics:'Statistics', played:'Played', wins:'Wins', winRate:'Win rate',
+    streak:'Win streak', bestStreak:'Best streak', distribution:'Wins by guess number',
+    dailyStreak:'Win each day before 00:00 UTC. Losing or skipping a day ends your streak.',
+    freeStreak:'Each consecutive win adds to your streak. You can take a break between rounds.',
+    statsFirst:'Finish your first round to see your statistics.',
+    statsNoWins:'Win a round to see your guess distribution here.',
+    statsLocal:'Statistics are saved only in this browser.',
+    statsTemporary:'Storage is unavailable. Statistics will be lost on reload.',
+    bucket:(n,wins)=>'Guess '+n+', '+number(wins)+(wins===1?' win':' wins'),
     answer:'Guess', next:'Next country', lang:'Русский', guess:'Enter a country name', short:'Country name',
     select:'List countries', map:'Enlarge silhouette', close:'Close', used:'Already guessed', empty:'No results',
     invalid:'Choose a country from the list. No attempt used.', duplicate:'Already guessed. Try a different country.',
@@ -1316,7 +1505,7 @@ const text = {
     light:'Light theme', dark:'Dark theme', zoomIn:'Zoom in', zoomOut:'Zoom out', fit:'Fit to view',
     intro:'Guess one of '+total+' countries as of 11 November 1444 in six attempts.',
     unofficial:'An unofficial game inspired by Europa Universalis IV',
-    saved:'This browser saves each mode’s progress, your language and theme.',
+    saved:'This browser saves your language, theme, and each mode’s progress and statistics.',
     unsaved:'Browser storage is unavailable. You may lose progress on reload.',
     steps:[
       'Select the silhouette to zoom in. North is up, colours are random and all territories are included.',
@@ -1326,7 +1515,7 @@ const text = {
     ]
   }
 };
-let lang='ru', round, paints, available, suggestions=[], cursor=-1, selected=null;
+let lang='en', round, freeId, paints, available, suggestions=[], cursor=-1, selected=null;
 const t=()=>text[lang];
 const playing=()=>round.status==='playing';
 const number=n=>n.toLocaleString(lang);
@@ -1364,11 +1553,14 @@ function theme(light){
   $('#theme').innerHTML=icon(light?'moon':'sun');
   label('#theme',light?t().dark:t().light);
 }
-function save(changes={round,paints,day:puzzle?.day,mode:game.dataset.mode}){
+function save(changes){
   const saved=session.write(changes);
   $('#saveState').textContent=saved?t().saved:t().unsaved;
   $('#storageWarning').hidden=saved;
   $('#storageWarning').textContent=saved?'':t().unsaved;
+}
+function saveRound(completed=false){
+  save({round,paints,freeId,day:puzzle?.day,completed});
 }
 function placeholder(){
   input.placeholder=window.innerWidth<=680?t().short:t().guess;
@@ -1379,12 +1571,12 @@ function translate(){
   all('[data-i]').forEach(el=>el.textContent=t()[el.dataset.i]);
   $('#lang span').textContent=lang==='ru'?'EN':'RU';
   for(const [sel,key] of Object.entries({
-    '#lang':'lang','#help':'rules','#options':'select','#openMap':'map',
+    '#lang':'lang','#help':'rules','#openStats':'statistics','#stats .close':'close','#options':'select','#openMap':'map',
     '#fit':'fit','#more':'zoomIn','#less':'zoomOut','#zoom .close':'close','#rules .close':'close',
     '#world .close':'close','#worldPlus':'zoomIn','#worldMinus':'zoomOut','#worldMap':'worldTitle'
   })) label(sel,t()[key]);
   $('#zoom').setAttribute('aria-label',t().map);
-  $('#modes').setAttribute('aria-label',t().modes);
+  all('.modeSwitch').forEach(el=>el.setAttribute('aria-label',t().modes));
   list.setAttribute('aria-label',t().select);
   $('#history').setAttribute('aria-label',t().yourGuess);
   $('#steps').innerHTML=t().steps.map(s=>'<li>'+s+'</li>').join('');
@@ -1459,6 +1651,7 @@ function start(restored=null,today=null,activate=true){
   if($('#world').open)$('#world').close();
   puzzle=today;
   round=window.gameRound=restored?.round??Round1444.create(database,{previous,target:today?.target});
+  freeId=today?null:(restored?.id || crypto.getRandomValues(new Uint32Array(4)).join('-'));
   paints=restored?.paints??Object.create(null);
   const usedPaints=new Set(Object.values(paints));
   available=palette.filter(color=>!usedPaints.has(color));
@@ -1473,8 +1666,7 @@ function start(restored=null,today=null,activate=true){
   $('#feedback').textContent='';
   hideList();
   render();
-  if(activate)save();
-  else if(!restored)save({round,paints,day:puzzle.day});
+  if(activate || !restored)saveRound();
   game.classList.remove('fresh');
   requestAnimationFrame(()=>game.classList.add('fresh'));
   if(previous && activate)window.scrollTo(0,0);
@@ -1494,7 +1686,8 @@ function refreshRound(sync=false){
   }
   if(sync){
     const saved=session.read(puzzle)[game.dataset.mode];
-    if(saved && (saved.round.target!==round.target || saved.round.guesses.length!==round.guesses.length ||
+    if(saved && ((!puzzle && saved.id && saved.id!==freeId) ||
+       saved.round.target!==round.target || saved.round.guesses.length!==round.guesses.length ||
        saved.round.guesses.some((g,i)=>g.country!==round.guesses[i].country))){
       start(saved,puzzle,false);
       return true;
@@ -1671,7 +1864,7 @@ $('#answer').onsubmit=e=>{
   $('#feedback').textContent='';
   if(matchMedia('(pointer:coarse)').matches)input.blur();
   render(previous,true);
-  save();
+  saveRound(!playing());
   if(!playing())$(puzzle?'#share':'#next').focus({preventScroll:true});
   else if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
   const recent=$('#history').lastElementChild;
@@ -1704,6 +1897,41 @@ $('#help').onclick=()=>{
   $('#rules').showModal();
   $('#rules').scrollTop=0;
 };
+
+// Browsing another mode's statistics must not switch or restart the active round.
+const statsDialog=$('#stats');
+let statsMode, statsDay;
+function renderStats(mode){
+  statsMode=mode;
+  statsDay=schedule?.at().day;
+  const {played,wins,winRate,streak,best,distribution}=session.stats(mode,statsDay);
+  $('#statsDaily').setAttribute('aria-pressed',String(mode==='daily'));
+  $('#statsFree').setAttribute('aria-pressed',String(mode==='free'));
+  $('#statPlayed').textContent=number(played);
+  $('#statWins').textContent=number(wins);
+  $('#statRate').textContent=winRate+'%';
+  $('#statStreak').textContent=number(streak);
+  $('#statBest').textContent=number(best);
+  $('#streakRule').textContent=mode==='daily'?t().dailyStreak:t().freeStreak;
+  $('#statsStorage').textContent=$('#storageWarning').hidden?t().statsLocal:t().statsTemporary;
+  $('#statsEmpty').hidden=wins>0;
+  $('#statsEmpty').textContent=played?t().statsNoWins:t().statsFirst;
+  const peak=Math.max(1,...distribution);
+  $('#distribution').hidden=!wins;
+  $('#distribution').innerHTML=distribution.map((count,i)=>
+    '<li aria-label="'+t().bucket(i+1,count)+'"><span>'+(i+1)+'</span>'+
+    '<div aria-hidden="true"><i style="width:'+100*count/peak+'%"></i></div>'+
+    '<strong>'+number(count)+'</strong></li>'
+  ).join('');
+}
+$('#openStats').onclick=()=>{
+  refreshRound(true);
+  renderStats(game.dataset.mode);
+  statsDialog.showModal();
+  statsDialog.scrollTop=0;
+};
+$('#statsDaily').onclick=()=>renderStats('daily');
+$('#statsFree').onclick=()=>renderStats('free');
 all('dialog').forEach(modal=>{
   modal.querySelectorAll('.close').forEach(b=>b.onclick=()=>modal.close());
   modal.addEventListener('click',e=>{
@@ -1778,18 +2006,25 @@ const today=schedule?.at();
 const restored=session.read(today);
 lang=restored.lang;
 document.documentElement.classList.toggle('light',restored.light);
-const linkedMode=()=>location.hash==='#daily'?'daily':location.hash==='#free'?'free':null;
+const linkedMode=()=>location.hash==='#free'?'free':'daily';
 if(schedule){
-  $('#modes').hidden=$('#modeRules').hidden=false;
+  $('#modes').hidden=$('#modeRules').hidden=$('#statsModes').hidden=false;
   $('#freeMode').onclick=$('#backToFree').onclick=()=>chooseMode('free');
   $('#dailyMode').onclick=()=>chooseMode('daily');
-  window.addEventListener('hashchange',()=>chooseMode(linkedMode()??'free'));
-  window.addEventListener('storage',e=>{if(e.key===session.key)refreshRound(true)});
-  window.addEventListener('focus',()=>refreshRound(true));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRound(true)});
-  setInterval(()=>refreshRound(),1000);
+  window.addEventListener('hashchange',()=>chooseMode(linkedMode()));
+  setInterval(()=>{
+    refreshRound();
+    if(statsDialog.open && statsMode==='daily' && schedule.at().day!==statsDay)renderStats(statsMode);
+  },1000);
 }
-const mode=schedule?(linkedMode()??restored.mode):'free';
+function syncSession(){
+  refreshRound(true);
+  if(statsDialog.open)renderStats(statsMode);
+}
+window.addEventListener('storage',e=>{if(e.key===session.key)syncSession()});
+window.addEventListener('focus',syncSession);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSession()});
+const mode=schedule?linkedMode():'free';
 margins();translate();start(restored[mode],mode==='daily'?today:null);
 
 }

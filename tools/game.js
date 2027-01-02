@@ -20,7 +20,16 @@ const text = {
     targetLabel:'Загаданная страна', guessesLabel:'Ваши попытки', firstTry:'Угадано с первой попытки',
     share:'Поделиться', copied:'Результат без ответа скопирован. Вставьте его в сообщение.',
     manual:'Скопируйте результат вручную. Ответа в тексте нет.',
-    modeRules:'В свободной игре можно сыграть сколько угодно раз. В «Стране дня» у всех одна загадка и шесть попыток до 00:00 UTC. В конце можно поделиться результатом без ответа.',
+    modeRules:'В «Стране дня» у всех одна загадка и шесть попыток до 00:00 UTC. В конце можно поделиться результатом без ответа. В свободной игре можно сыграть сколько угодно раз.',
+    statistics:'Статистика', played:'Сыграно', wins:'Победы', winRate:'Доля побед',
+    streak:'Серия побед', bestStreak:'Рекорд', distribution:'Победы по попыткам',
+    dailyStreak:'Побеждайте каждый день до 00:00 UTC. Поражение или пропуск дня прерывает серию.',
+    freeStreak:'Серия растёт с каждой победой подряд. Между раундами можно делать перерывы.',
+    statsFirst:'Завершите первый раунд, чтобы увидеть статистику.',
+    statsNoWins:'После первой победы здесь появится распределение по попыткам.',
+    statsLocal:'Статистика хранится только в этом браузере.',
+    statsTemporary:'Хранилище недоступно. Статистика сохранится только до перезагрузки.',
+    bucket:(n,wins)=>'Попытка '+n+'. Побед — '+number(wins),
     answer:'Ответить', next:'Следующая страна', lang:'English', guess:'Введите название страны', short:'Название страны',
     select:'Список стран', map:'Увеличить силуэт', close:'Закрыть', used:'Уже выбрано', empty:'Ничего не найдено',
     invalid:'Выберите страну из списка. Попытка сохранена.', duplicate:'Этот ответ уже был. Выберите другую страну.',
@@ -36,7 +45,7 @@ const text = {
     light:'Светлая тема', dark:'Тёмная тема', zoomIn:'Увеличить', zoomOut:'Уменьшить', fit:'Вписать целиком',
     intro:'Угадайте одно из '+total+' государств на 11 ноября 1444 года за шесть попыток.',
     unofficial:'Неофициальная игра по Europa Universalis IV',
-    saved:'Игра сохраняет прогресс каждого режима, язык и тему в этом браузере.',
+    saved:'Игра сохраняет прогресс и статистику каждого режима, язык и тему в этом браузере.',
     unsaved:'Сохранение недоступно. При обновлении страницы прогресс может пропасть.',
     steps:[
       'Нажмите на силуэт, чтобы увеличить его. Север сверху, цвет случайный. Видны все владения.',
@@ -53,7 +62,16 @@ const text = {
     targetLabel:'Target country', guessesLabel:'Your guesses', firstTry:'Correct on the first try',
     share:'Share result', copied:'Spoiler-free result copied. Paste it into a message.',
     manual:'Copy your result below. It contains no spoilers.',
-    modeRules:'Play unlimited rounds in Free play. The daily puzzle is the same for everyone, with six guesses until 00:00 UTC. Share your result at the end without revealing the answer.',
+    modeRules:'The daily puzzle is the same for everyone, with six guesses until 00:00 UTC. Share your result at the end without revealing the answer. Play unlimited rounds in Free play.',
+    statistics:'Statistics', played:'Played', wins:'Wins', winRate:'Win rate',
+    streak:'Win streak', bestStreak:'Best streak', distribution:'Wins by guess number',
+    dailyStreak:'Win each day before 00:00 UTC. Losing or skipping a day ends your streak.',
+    freeStreak:'Each consecutive win adds to your streak. You can take a break between rounds.',
+    statsFirst:'Finish your first round to see your statistics.',
+    statsNoWins:'Win a round to see your guess distribution here.',
+    statsLocal:'Statistics are saved only in this browser.',
+    statsTemporary:'Storage is unavailable. Statistics will be lost on reload.',
+    bucket:(n,wins)=>'Guess '+n+', '+number(wins)+(wins===1?' win':' wins'),
     answer:'Guess', next:'Next country', lang:'Русский', guess:'Enter a country name', short:'Country name',
     select:'List countries', map:'Enlarge silhouette', close:'Close', used:'Already guessed', empty:'No results',
     invalid:'Choose a country from the list. No attempt used.', duplicate:'Already guessed. Try a different country.',
@@ -68,7 +86,7 @@ const text = {
     light:'Light theme', dark:'Dark theme', zoomIn:'Zoom in', zoomOut:'Zoom out', fit:'Fit to view',
     intro:'Guess one of '+total+' countries as of 11 November 1444 in six attempts.',
     unofficial:'An unofficial game inspired by Europa Universalis IV',
-    saved:'This browser saves each mode’s progress, your language and theme.',
+    saved:'This browser saves your language, theme, and each mode’s progress and statistics.',
     unsaved:'Browser storage is unavailable. You may lose progress on reload.',
     steps:[
       'Select the silhouette to zoom in. North is up, colours are random and all territories are included.',
@@ -78,7 +96,7 @@ const text = {
     ]
   }
 };
-let lang='ru', round, paints, available, suggestions=[], cursor=-1, selected=null;
+let lang='en', round, freeId, paints, available, suggestions=[], cursor=-1, selected=null;
 const t=()=>text[lang];
 const playing=()=>round.status==='playing';
 const number=n=>n.toLocaleString(lang);
@@ -116,11 +134,14 @@ function theme(light){
   $('#theme').innerHTML=icon(light?'moon':'sun');
   label('#theme',light?t().dark:t().light);
 }
-function save(changes={round,paints,day:puzzle?.day,mode:game.dataset.mode}){
+function save(changes){
   const saved=session.write(changes);
   $('#saveState').textContent=saved?t().saved:t().unsaved;
   $('#storageWarning').hidden=saved;
   $('#storageWarning').textContent=saved?'':t().unsaved;
+}
+function saveRound(completed=false){
+  save({round,paints,freeId,day:puzzle?.day,completed});
 }
 function placeholder(){
   input.placeholder=window.innerWidth<=680?t().short:t().guess;
@@ -131,12 +152,12 @@ function translate(){
   all('[data-i]').forEach(el=>el.textContent=t()[el.dataset.i]);
   $('#lang span').textContent=lang==='ru'?'EN':'RU';
   for(const [sel,key] of Object.entries({
-    '#lang':'lang','#help':'rules','#options':'select','#openMap':'map',
+    '#lang':'lang','#help':'rules','#openStats':'statistics','#stats .close':'close','#options':'select','#openMap':'map',
     '#fit':'fit','#more':'zoomIn','#less':'zoomOut','#zoom .close':'close','#rules .close':'close',
     '#world .close':'close','#worldPlus':'zoomIn','#worldMinus':'zoomOut','#worldMap':'worldTitle'
   })) label(sel,t()[key]);
   $('#zoom').setAttribute('aria-label',t().map);
-  $('#modes').setAttribute('aria-label',t().modes);
+  all('.modeSwitch').forEach(el=>el.setAttribute('aria-label',t().modes));
   list.setAttribute('aria-label',t().select);
   $('#history').setAttribute('aria-label',t().yourGuess);
   $('#steps').innerHTML=t().steps.map(s=>'<li>'+s+'</li>').join('');
@@ -211,6 +232,7 @@ function start(restored=null,today=null,activate=true){
   if($('#world').open)$('#world').close();
   puzzle=today;
   round=window.gameRound=restored?.round??Round1444.create(database,{previous,target:today?.target});
+  freeId=today?null:(restored?.id || crypto.getRandomValues(new Uint32Array(4)).join('-'));
   paints=restored?.paints??Object.create(null);
   const usedPaints=new Set(Object.values(paints));
   available=palette.filter(color=>!usedPaints.has(color));
@@ -225,8 +247,7 @@ function start(restored=null,today=null,activate=true){
   $('#feedback').textContent='';
   hideList();
   render();
-  if(activate)save();
-  else if(!restored)save({round,paints,day:puzzle.day});
+  if(activate || !restored)saveRound();
   game.classList.remove('fresh');
   requestAnimationFrame(()=>game.classList.add('fresh'));
   if(previous && activate)window.scrollTo(0,0);
@@ -246,7 +267,8 @@ function refreshRound(sync=false){
   }
   if(sync){
     const saved=session.read(puzzle)[game.dataset.mode];
-    if(saved && (saved.round.target!==round.target || saved.round.guesses.length!==round.guesses.length ||
+    if(saved && ((!puzzle && saved.id && saved.id!==freeId) ||
+       saved.round.target!==round.target || saved.round.guesses.length!==round.guesses.length ||
        saved.round.guesses.some((g,i)=>g.country!==round.guesses[i].country))){
       start(saved,puzzle,false);
       return true;
@@ -423,7 +445,7 @@ $('#answer').onsubmit=e=>{
   $('#feedback').textContent='';
   if(matchMedia('(pointer:coarse)').matches)input.blur();
   render(previous,true);
-  save();
+  saveRound(!playing());
   if(!playing())$(puzzle?'#share':'#next').focus({preventScroll:true});
   else if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
   const recent=$('#history').lastElementChild;
@@ -456,6 +478,41 @@ $('#help').onclick=()=>{
   $('#rules').showModal();
   $('#rules').scrollTop=0;
 };
+
+// Browsing another mode's statistics must not switch or restart the active round.
+const statsDialog=$('#stats');
+let statsMode, statsDay;
+function renderStats(mode){
+  statsMode=mode;
+  statsDay=schedule?.at().day;
+  const {played,wins,winRate,streak,best,distribution}=session.stats(mode,statsDay);
+  $('#statsDaily').setAttribute('aria-pressed',String(mode==='daily'));
+  $('#statsFree').setAttribute('aria-pressed',String(mode==='free'));
+  $('#statPlayed').textContent=number(played);
+  $('#statWins').textContent=number(wins);
+  $('#statRate').textContent=winRate+'%';
+  $('#statStreak').textContent=number(streak);
+  $('#statBest').textContent=number(best);
+  $('#streakRule').textContent=mode==='daily'?t().dailyStreak:t().freeStreak;
+  $('#statsStorage').textContent=$('#storageWarning').hidden?t().statsLocal:t().statsTemporary;
+  $('#statsEmpty').hidden=wins>0;
+  $('#statsEmpty').textContent=played?t().statsNoWins:t().statsFirst;
+  const peak=Math.max(1,...distribution);
+  $('#distribution').hidden=!wins;
+  $('#distribution').innerHTML=distribution.map((count,i)=>
+    '<li aria-label="'+t().bucket(i+1,count)+'"><span>'+(i+1)+'</span>'+
+    '<div aria-hidden="true"><i style="width:'+100*count/peak+'%"></i></div>'+
+    '<strong>'+number(count)+'</strong></li>'
+  ).join('');
+}
+$('#openStats').onclick=()=>{
+  refreshRound(true);
+  renderStats(game.dataset.mode);
+  statsDialog.showModal();
+  statsDialog.scrollTop=0;
+};
+$('#statsDaily').onclick=()=>renderStats('daily');
+$('#statsFree').onclick=()=>renderStats('free');
 all('dialog').forEach(modal=>{
   modal.querySelectorAll('.close').forEach(b=>b.onclick=()=>modal.close());
   modal.addEventListener('click',e=>{
@@ -530,16 +587,23 @@ const today=schedule?.at();
 const restored=session.read(today);
 lang=restored.lang;
 document.documentElement.classList.toggle('light',restored.light);
-const linkedMode=()=>location.hash==='#daily'?'daily':location.hash==='#free'?'free':null;
+const linkedMode=()=>location.hash==='#free'?'free':'daily';
 if(schedule){
-  $('#modes').hidden=$('#modeRules').hidden=false;
+  $('#modes').hidden=$('#modeRules').hidden=$('#statsModes').hidden=false;
   $('#freeMode').onclick=$('#backToFree').onclick=()=>chooseMode('free');
   $('#dailyMode').onclick=()=>chooseMode('daily');
-  window.addEventListener('hashchange',()=>chooseMode(linkedMode()??'free'));
-  window.addEventListener('storage',e=>{if(e.key===session.key)refreshRound(true)});
-  window.addEventListener('focus',()=>refreshRound(true));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRound(true)});
-  setInterval(()=>refreshRound(),1000);
+  window.addEventListener('hashchange',()=>chooseMode(linkedMode()));
+  setInterval(()=>{
+    refreshRound();
+    if(statsDialog.open && statsMode==='daily' && schedule.at().day!==statsDay)renderStats(statsMode);
+  },1000);
 }
-const mode=schedule?(linkedMode()??restored.mode):'free';
+function syncSession(){
+  refreshRound(true);
+  if(statsDialog.open)renderStats(statsMode);
+}
+window.addEventListener('storage',e=>{if(e.key===session.key)syncSession()});
+window.addEventListener('focus',syncSession);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSession()});
+const mode=schedule?linkedMode():'free';
 margins();translate();start(restored[mode],mode==='daily'?today:null);

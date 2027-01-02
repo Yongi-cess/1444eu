@@ -1,4 +1,4 @@
-// Persist only the choices. Replay them through the game rules to restore the result.
+// Replay current rounds from choices. Store only aggregates for past results.
 (() => {
   'use strict';
   function open(db, palette, getStorage = () => globalThis.localStorage) {
@@ -16,7 +16,7 @@
       } catch {
         // A missing or malformed record can be replaced on the next save.
       }
-      return {catalog,lang:'ru',light:false};
+      return {catalog,lang:'en',light:false};
     }
 
     function replay(data) {
@@ -35,7 +35,8 @@
       }
       const paints = Object.create(null);
       tags.forEach((tag, i) => { paints[tag] = data.colors[i] });
-      return {round, paints};
+      const id = typeof data.freeId === 'string' && data.freeId.length <= 128 ? data.freeId : null;
+      return {round, paints, id};
     }
 
     function read(today) {
@@ -44,14 +45,13 @@
         ? replay(data.daily) : null;
       return {
         free: replay(data), daily,
-        mode: today && data.mode === 'daily' ? 'daily' : 'free',
-        lang: data.lang === 'en' ? 'en' : 'ru', light: data.light === true
+        lang: data.lang === 'ru' ? 'ru' : 'en', light: data.light === true
       };
     }
 
     // Merge only the changed fields. A background tab must not roll back
     // the other mode, the active tab's preferences or its latest guesses.
-    function write({round, paints, day, ...preferences}) {
+    function write({round, paints, day, freeId, completed, ...preferences}) {
       const data = load();
       if (round) {
         const target = round.target.tag;
@@ -59,7 +59,14 @@
         const colors = tagsForColors(target, guesses).map(tag => paints[tag]);
         // The v1 free round remains at the top level.
         if (day) data.daily = {day, target, guesses, colors};
-        else Object.assign(data, {target, guesses, colors});
+        else Object.assign(data, {target, guesses, colors, freeId});
+        // Save the final guess and its statistics in the same write. Replaying a
+        // finished round, even one from a previous release, never scores it again.
+        if (completed) {
+          data.stats = Stats1444.record(data.stats, day ? 'daily' : 'free', {
+            id: freeId, day, status: round.status, attempts: guesses.length
+          });
+        }
       }
       Object.assign(data, preferences);
       try {
@@ -72,7 +79,11 @@
       }
     }
 
-    return {key, read, write};
+    function stats(mode, today) {
+      return Stats1444.summary(load().stats, mode, today);
+    }
+
+    return {key, read, write, stats};
   }
 
   globalThis.Storage1444 = Object.freeze({open});

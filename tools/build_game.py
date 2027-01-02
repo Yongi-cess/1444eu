@@ -18,7 +18,8 @@ def render_game(database, shapes):
     # The unbuilt template redirects to the game when opened directly.
     html = re.sub(r"/\*PREVIEW\*/.*?/\*END_PREVIEW\*/", "", html, flags=re.DOTALL)
     for marker, filename in (("/*STYLE*/", "game.css"), ("/*RULES*/", "round.js"),
-                             ("/*DAILY*/", "daily.js"), ("/*STORAGE*/", "storage.js"),
+                             ("/*DAILY*/", "daily.js"), ("/*STATS*/", "stats.js"),
+                             ("/*STORAGE*/", "storage.js"),
                              ("/*WORLD*/", "world.js"), ("/*WORLD_STYLE*/", "world.css"),
                              ("/*INTERFACE*/", "game.js")):
         if html.count(marker) != 1:

@@ -13,7 +13,7 @@ const route = '/1444/index.html';
 const unexpected = [];
 const misses = target => ['POR','CAS','BUR','BYZ','MNG','ENG','ZNI'].filter(t => t !== target).slice(0, 6);
 
-async function open(browser, url, {storageState, denied, mobile = false} = {}) {
+async function open(browser, url, {storageState, denied, mobile = false, free = false} = {}) {
   const page = await browser.newPage({
     locale:'ru-RU', reducedMotion:'reduce', serviceWorkers:'block', storageState,
     isMobile:mobile, hasTouch:mobile, viewport: mobile ? {width:375, height:812} : {width:1366, height:768},
@@ -33,9 +33,11 @@ async function open(browser, url, {storageState, denied, mobile = false} = {}) {
       get() { throw new DOMException('Storage blocked', 'SecurityError') },
     });
   });
-  await page.goto(url);
+  await page.goto(url + (free ? '#free' : ''));
   assert.deepEqual(unexpected, []);
   await page.waitForFunction(() => window.gameRound?.target?.tag);
+  assert.equal(await page.getAttribute('#game','data-mode'), free ? 'free' : 'daily');
+  if (!storageState) assert.equal(await page.getAttribute('html','lang'), 'en');
   return page;
 }
 
@@ -81,14 +83,14 @@ async function reload(page, status, guesses) {
 }
 
 async function persistence(browser, url) {
-  let page = await open(browser, url);
+  let page = await open(browser, url, {free:true});
   const first = await reload(page, 'playing', []);
   const two = misses(first.target).slice(0, 2);
   for (const tag of two) await submit(page, tag);
   await page.click('#theme');
   await page.click('#lang');
   const ongoing = await reload(page, 'playing', two);
-  assert.equal(ongoing.lang, 'en');
+  assert.equal(ongoing.lang, 'ru');
   assert.equal(ongoing.light, true);
   assert.equal(ongoing.colors[0], first.colors[0]);
   const storageState = await page.context().storageState();
@@ -99,7 +101,7 @@ async function persistence(browser, url) {
   assert.deepEqual(data.guesses, two);
   await page.close();
 
-  page = await open(browser, url, {storageState});
+  page = await open(browser, url, {storageState, free:true});
   assert.deepEqual(await snapshot(page), ongoing);
   await submit(page, two[0]);
   assert.deepEqual(await snapshot(page), ongoing, 'Duplicate guess consumed an attempt after restore');
@@ -109,7 +111,7 @@ async function persistence(browser, url) {
   await page.click('#next');
   const second = await reload(page, 'playing', []);
   assert.notEqual(second.target, first.target);
-  assert.equal(second.lang, 'en');
+  assert.equal(second.lang, 'ru');
   assert.equal(second.light, true);
   const six = misses(second.target);
   for (const tag of six) await submit(page, tag);
@@ -126,7 +128,7 @@ async function persistence(browser, url) {
     {...data, colors:['invalid', ...data.colors.slice(1)]}
   ].map(item=>JSON.stringify(item))]) {
     saved[0].value = value;
-    page = await open(browser, url, {storageState});
+    page = await open(browser, url, {storageState, free:true});
     const clean = await snapshot(page);
     assert.deepEqual(clean.guesses, []);
     assert.match(clean.target, /^[A-Z0-9]{3}$/);
@@ -137,7 +139,7 @@ async function persistence(browser, url) {
 }
 
 async function noStorage(browser, url) {
-  const page = await open(browser, url, {denied:true});
+  const page = await open(browser, url, {denied:true, free:true});
   assert(await page.isVisible('#storageWarning'));
   await page.click('#help');
   assert((await page.locator('#saveState').innerText()).trim());
@@ -160,7 +162,7 @@ async function desktopKeys(browser, url) {
   await key('Enter');
   assert(await page.isVisible('#rules'));
   await key('Escape');
-  for(const id of ['lang','theme','freeMode','dailyMode','openMap']){
+  for(const id of ['openStats','lang','theme','dailyMode','freeMode','openMap']){
     await key('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.id), id);
   }
@@ -190,6 +192,7 @@ async function desktopKeys(browser, url) {
 async function keyboard(browser, url) {
   const page = await open(browser, url, {mobile:true});
   const {target} = await snapshot(page);
+  await page.tap('#lang');
   await page.tap('#guess');
   // Simulate reduced usable height, without Playwright scrolling the input into view for us.
   await page.setViewportSize({width:375, height:410});

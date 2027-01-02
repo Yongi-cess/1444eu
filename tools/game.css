@@ -35,13 +35,14 @@ nav{gap:24px}
 nav button{gap:8px;min-height:40px;font-size:14px;font-weight:500}
 nav .ic,.dialogBar .ic,time .ic,.foot .ic{color:var(--gold)}
 nav button:hover{color:var(--gold)}
-#modes{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px;
+#modes{position:absolute;left:50%;transform:translateX(-50%)}
+.modeSwitch{display:flex;gap:3px;padding:3px;
  border:1px solid var(--line);border-radius:11px;background:var(--panel)}
-#modes button{display:flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;min-width:145px;
+.modeSwitch button{display:flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;min-width:145px;
  min-height:36px;padding:0 15px;border-radius:7px;color:var(--muted);font-size:14px;font-weight:500}
-#modes .ic{width:18px;height:18px}
-#modes button:hover{color:var(--ink)}
-#modes [aria-pressed=true]{color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--panel));
+.modeSwitch .ic{width:18px;height:18px}
+.modeSwitch button:hover{color:var(--ink)}
+.modeSwitch [aria-pressed=true]{color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,var(--panel));
  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 44%,transparent)}
 .roundBtn{display:grid;place-items:center;width:39px;height:39px;color:var(--gold);
  border:1px solid var(--line);border-radius:50%;transition:background .18s,border-color .18s}
@@ -171,6 +172,34 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
 #saveState{border-top:1px solid var(--line);padding:13px 0 16px;font-size:13px;color:var(--muted)}
 .sources{margin:14px 0 0;text-align:center;color:var(--muted);font-size:12px}
 .sources a{color:inherit;text-underline-offset:2px}
+#stats{width:min(94vw,494px);font-variant-numeric:tabular-nums}
+#statsModes{margin-top:20px;background:color-mix(in srgb,var(--bg) 62%,var(--panel))}
+#statsModes button{flex:1;min-width:0;padding-inline:4px}
+#statsBody dl{display:grid;margin:0}
+#statsBody dd{margin:0;font:normal 32px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+#statsBody dt{color:var(--muted);font-size:14px}
+.statsTotals{grid-template-columns:repeat(3,1fr);padding:22px 0}
+.statsTotals>div{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.statsTotals>div+div{border-left:1px solid var(--line)}
+#statRate{color:var(--good)}
+.statsStreaks{grid-template-columns:1fr 1fr;gap:10px}
+.statsStreaks>div,.statsStreaks dt{display:flex;align-items:center;gap:8px}
+.statsStreaks>div{justify-content:space-between;border:1px solid var(--line);border-radius:9px;
+ padding:12px 14px;background:color-mix(in srgb,var(--grid) 5%,var(--panel))}
+#stats .statsStreaks dd{font-size:24px;color:var(--gold)}
+#stats .statsStreaks dt{color:var(--ink)}
+.statsStreaks .ic{color:var(--gold)}
+#streakRule,#statsStorage,#statsEmpty{color:var(--muted);font-size:13px;line-height:1.5}
+#streakRule{margin:10px 0 20px}
+#distributionTitle{margin:0 0 12px;font:normal 21px/1.25 var(--serif)}
+#distribution{padding:0;margin:0;list-style:none;display:grid;gap:7px;font-size:14px}
+#distribution li{display:grid;grid-template-columns:1.5em 1fr minmax(3ch,auto);align-items:center;gap:8px}
+#distribution span{text-align:center;color:var(--muted)}
+#distribution strong{text-align:right;font-weight:600}
+#distribution div{height:12px;border-radius:3px;background:color-mix(in srgb,var(--line) 65%,var(--panel))}
+#distribution i{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+#statsEmpty{padding:18px 12px;text-align:center;border-radius:9px;border:1px dashed var(--line);margin:0}
+#statsStorage{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
 #zoom{height:min(90dvh,950px);width:min(94vw,1300px);padding:0;overflow:hidden}
 #zoom .close{position:absolute;right:14px;top:14px;z-index:1;background:var(--bg)}
 #pan{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
@@ -188,8 +217,10 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  .chart{height:35vh;min-height:200px}.hint{min-height:50px}.field,.action{min-height:46px;height:46px}
 }
 @media(max-width:1260px){.brand span{display:none}}
-@media(max-width:960px){#help span{display:none}nav{gap:12px}#help{width:40px;justify-content:center}}
-@media(max-width:760px){
+@media(max-width:1160px){
+ #help span,#openStats span{display:none}nav{gap:12px}#help,#openStats{width:40px;justify-content:center}
+}
+@media(max-width:810px){
  .bar:has(#modes:not([hidden])){flex-wrap:wrap;height:auto;min-height:62px;padding:11px 0 12px;row-gap:11px}
  #modes{position:static;transform:none;width:100%}
  #modes button{flex:1;min-width:0;min-height:38px;padding:0 5px}
@@ -217,7 +248,13 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  .field{gap:7px;padding-left:10px}.field>.ic{width:17px}#options{width:32px}.action{font-size:14px;min-width:0;padding:0 17px}
  #submit .ic{display:none}form{gap:7px;position:relative}.foot{font-size:12px;padding-top:13px}
  .field{position:static}#suggestions>div{flex-wrap:wrap}
- #rules{padding:16px;font-size:14px}.dialogBar h2{font-size:27px}#intro{font-size:18px}
+ #rules,#stats{padding:16px;font-size:14px}.dialogBar h2{font-size:27px}#intro{font-size:18px}
+ #statsModes{margin-top:12px}.statsTotals{padding:16px 0}
+ #statsBody dt{font-size:13px}#statsBody dd{font-size:28px}
+ .statsStreaks{gap:7px}.statsStreaks>div{padding:10px;gap:4px}
+ .statsStreaks dt{gap:5px}.statsStreaks .ic{width:17px}
+ #streakRule{margin:9px 0 14px}#statsStorage{padding-top:10px;margin-top:14px}
+ #distribution{gap:5px}#distributionTitle{font-size:19px;margin-bottom:8px}
  #result{flex-wrap:wrap;padding:12px 14px;gap:12px}.seal svg{width:41px;height:41px}
  #next,#dailyActions{width:100%}#summary strong{font-size:22px}#summary div{font-size:13px}#summary .outcome{font-size:11px}
  #dailyActions{grid-template-columns:1fr 1fr;gap:7px}#share{padding:0 5px;gap:7px}
@@ -230,7 +267,12 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  #terrain{display:none}
 }
 @media(max-width:390px){
- #modes button{gap:6px;font-size:13px}
+ nav{gap:4px}
+ .modeSwitch button{gap:5px;font-size:13px}
+ #statsModes button{font-size:12px}
+ .statsStreaks>div{flex-direction:column;justify-content:center;gap:5px;padding:9px 4px}
+ #statsBody dt{font-size:12px}#statsBody dd{font-size:25px}
+ #streakRule,#statsStorage{font-size:12px}
  #dailyInfo{font-size:12px;gap:7px}.timer{gap:5px;padding-left:7px}.timer .ic,#backToFree .ic{display:none}
  #backToFree,#share{font-size:13px}
  .pips{display:none}.hint{gap:5px}.hint span{font-size:12px}.hint strong{font-size:15px}

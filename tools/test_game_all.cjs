@@ -96,7 +96,10 @@ async function exercise(browser, mobile) {
   }
 
   await page.addInitScript(nextDraw, draw('MNG'));
-  await page.goto(pathToFileURL(path.join(root, 'game.html')).href);
+  await page.goto(pathToFileURL(path.join(root, 'game.html')).href + '#free');
+  assert.equal(await page.getAttribute('#game','data-mode'), 'free');
+  assert.equal(await page.getAttribute('html','lang'), 'en');
+  await press('#lang');
   await check('MNG', []);
   const color = await paint();
   assert.match(color, /^#[a-f\d]{6}$/i);

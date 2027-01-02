@@ -100,6 +100,10 @@ async function exercise(browser, mobile) {
   try {
     await page.goto(gameURL);
     await page.waitForFunction(() => window.gameRound?.target?.tag);
+    assert.equal(await page.getAttribute('html','lang'), 'en');
+    assert.equal(await page.getAttribute('#game','data-mode'), 'free');
+    assert(!await page.isVisible('#modes'));
+    await click('#lang');
     let target = await current();
     await check(target, []);
     await checkAutocomplete();

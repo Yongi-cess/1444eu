@@ -110,7 +110,8 @@ async function exercise(browser, mobile) {
     const random = Math.random;
     Math.random = () => { Math.random = random; return index };
   }, (countries.findIndex(c => c.tag === 'MNG') + 0.5) / countries.length);
-  await page.goto(file);
+  await page.goto(file + '#free');
+  await press('#lang');
   if (!mobile) {
     // Test the actual smoothed paths using the same fill rule as the browser.
     const outside = await page.evaluate(() => {
@@ -170,7 +171,8 @@ async function preview(browser, mobile) {
     const random = Math.random;
     Math.random = () => draws.length ? draws.shift() : random();
   }, (countries.findIndex(c=>c.tag===guesses.at(-1))+.5)/countries.length);
-  await page.goto(file);
+  await page.goto(file + '#free');
+  await page.click('#lang');
   for (const tag of guesses) {
     await page.fill('#guess',tag);
     await page.press('#guess','Enter');

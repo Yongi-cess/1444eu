@@ -41,6 +41,12 @@ async function open(browser, {daily = false, mobile = false, blocked = false} = 
   await page.clock.pauseAt(new Date('2027-12-31T23:59:55Z'));
   await page.goto(url + (daily ? '#daily' : ''));
   assert.deepEqual(errors, []);
+  assert.equal(await page.getAttribute('html','lang'), 'en', 'English first, including on ru-RU devices');
+  assert.equal(await page.getAttribute('#game','data-mode'), 'daily');
+  assert.deepEqual(await page.locator('#modes button').allTextContents(), ['Daily puzzle','Free play']);
+  const [left, right] = await page.locator('#modes button').evaluateAll(buttons =>
+    buttons.map(button => button.getBoundingClientRect().toJSON()));
+  assert(left.width > 0 && right.width > 0 && left.right <= right.left, 'Daily puzzle must be visible to the left of Free play');
   return page;
 }
 
@@ -85,18 +91,31 @@ async function share(page, score, fallback = false) {
 
 async function winAndRollover(browser) {
   const page = await open(browser);
+  const today = await target(page);
+  await check(page, 'daily', today);
+  await page.click('#freeMode');
   const free = await target(page), guess = misses(free)[0];
   await check(page, 'free', free);
   await submit(page, guess);
   await page.click('#dailyMode');
-  const today = await target(page);
   await check(page, 'daily', today);
   assert.equal(await page.innerText('#countdown'), '00:00:05');
   await submit(page, today);
   await check(page, 'daily', today, [today], 'won');
   await share(page, '1');
   await page.click('#freeMode');
+  assert.equal(new URL(page.url()).hash, '#free');
   await page.reload();
+  await check(page, 'free', free, [guess]);
+  // Even an old saved mode preference must not redirect a fresh visit to the root.
+  await page.evaluate(key => {
+    const data = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({...data, mode:'free'}));
+  }, key);
+  await page.goto('about:blank');
+  await page.goto(url);
+  await check(page, 'daily', today, [today], 'won');
+  await page.click('#freeMode');
   await check(page, 'free', free, [guess]);
   await page.click('#dailyMode');
   await page.reload();
@@ -123,15 +142,20 @@ async function winAndRollover(browser) {
 }
 
 async function mobileLoss(browser, today) {
-  const page = await open(browser, {daily:true, mobile:true});
+  const page = await open(browser, {mobile:true});
   const six = misses(today);
   await check(page, 'daily', today);
   await submit(page, six[0]);
-  const label = await page.innerText('#dailyMode');
   await page.tap('#lang');
-  assert.notEqual(await page.innerText('#dailyMode'), label);
+  assert.equal(await page.innerText('#dailyMode'), 'Страна дня');
+  await page.reload();
+  assert.equal(await page.getAttribute('html','lang'), 'ru');
+  assert.equal(await page.innerText('#freeMode'), 'Свободная игра');
+  await check(page, 'daily', today, [six[0]]);
+  await page.tap('#lang');
   await page.reload();
   assert.equal(await page.getAttribute('html','lang'), 'en');
+  assert.equal(await page.innerText('#dailyMode'), 'Daily puzzle');
   await check(page, 'daily', today, [six[0]]);
   for (const tag of six.slice(1)) await submit(page, tag);
   await page.reload();
@@ -167,9 +191,11 @@ async function noStorage(browser, today, tomorrow) {
 
 async function migrationAndTabs(browser, today) {
   const page = await open(browser);
+  await page.click('#freeMode');
   const free = await target(page), guess = misses(free)[0];
   await submit(page, guess);
   await page.click('#theme');
+  await page.click('#lang');
   // Simulate the previous release, then follow a daily link as the first visit.
   const colors = await page.evaluate(key => {
     const {catalog,target,guesses,colors,lang,light} = JSON.parse(localStorage.getItem(key));
@@ -180,6 +206,7 @@ async function migrationAndTabs(browser, today) {
   await page.goto(url+'#daily');
   await check(page, 'daily', today);
   assert.equal(await page.getAttribute('html','class'), 'light');
+  assert.equal(await page.getAttribute('html','lang'), 'ru');
   const other = await page.context().newPage();
   await other.goto(url+'#daily');
   const wrong = misses(today)[0];
@@ -223,9 +250,11 @@ async function backgroundRollover(browser, tomorrow) {
   await check(daily, 'daily', tomorrow);
   await free.goto('about:blank');
   await free.goto(url);
-  await check(free, 'free', tag, [tag], 'won');
-  assert.equal(await free.getAttribute('html','lang'), 'en');
+  await check(free, 'daily', tomorrow);
+  assert.equal(await free.getAttribute('html','lang'), 'ru');
   assert.equal(await free.getAttribute('html','class'), 'light');
+  await free.click('#freeMode');
+  await check(free, 'free', tag, [tag], 'won');
   await daily.click('#freeMode');
   await free.click('#next');
   const next = await target(free);
@@ -242,6 +271,7 @@ async function preview(browser) {
   // Use a past puzzle so the sample cannot spoil today's answer.
   await page.clock.setFixedTime(new Date('2026-10-31T12:34:56Z'));
   await page.reload();
+  await page.click('#lang');
   const tag = await target(page);
   await submit(page,'POR');
   await submit(page,tag);
@@ -261,6 +291,6 @@ async function preview(browser) {
     await backgroundRollover(browser, tomorrow);
     if (process.argv.includes('--preview')) await preview(browser);
     assert.deepEqual(errors, []);
-    console.log('PASS daily, UTC rollover, time zones, migration, tabs, sharing, 320px, blocked storage');
+    console.log('PASS daily default, mode order, EN/RU persistence, UTC rollover, time zones, migration, tabs, sharing, 320px, blocked storage');
   } finally { await browser.close() }
 })().catch(err => { console.error(err); process.exitCode = 1 });
