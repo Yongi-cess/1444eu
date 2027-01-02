@@ -43,6 +43,7 @@ class SiteTests(unittest.TestCase):
 
     def test_release_files_match_game(self):
         self.check_package(ROOT / "game.html")
+        self.assertNotIn(b"\r", (ROOT / "game.html").read_bytes(), "Release must use LF on every OS")
 
     def test_standalone_page_has_no_build_paths_or_resource_dependencies(self):
         page = (ROOT / "dist" / "index.html").read_text("utf-8")
