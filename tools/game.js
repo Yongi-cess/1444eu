@@ -5,6 +5,9 @@ const game = $('#game'), input = $('#guess'), list = $('#suggestions');
 const palette = ['#70c7ba','#e19976','#9e9ae4','#e3bc71','#7eb2e1','#d783a2','#9fc87b','#ce9cde','#66c4e0','#ea8275','#81c9a1','#c4c67d'];
 const compass = ['E','SE','S','SW','W','NW','N','NE'];
 const total=database.countries.length;
+const pageTitle=document.title;
+const description=document.querySelector('meta[name=description]');
+const pageDescription=description.content;
 const proximityLimit=database.rules.proximity_range_km;
 const session=Storage1444.open(database,palette);
 const schedule=database.matrix?Daily1444.create(database):null;
@@ -44,7 +47,7 @@ const text = {
     won:'Верно!', lost:'Попытки закончились', capital:'Столица', hit:'Угадано',
     light:'Светлая тема', dark:'Тёмная тема', zoomIn:'Увеличить', zoomOut:'Уменьшить', fit:'Вписать целиком',
     intro:'Угадайте одно из '+total+' государств на 11 ноября 1444 года за шесть попыток.',
-    unofficial:'Неофициальная игра по Europa Universalis IV',
+    unofficial:'«1444» — независимый фанатский проект по мотивам Europa Universalis IV. Сайт не связан с Paradox Interactive AB и не является официальным ресурсом компании.',
     saved:'Игра сохраняет прогресс и статистику каждого режима, язык и тему в этом браузере.',
     unsaved:'Сохранение недоступно. При обновлении страницы прогресс может пропасть.',
     steps:[
@@ -85,7 +88,7 @@ const text = {
     won:'Correct!', lost:'Out of guesses', capital:'Capital', hit:'Correct',
     light:'Light theme', dark:'Dark theme', zoomIn:'Zoom in', zoomOut:'Zoom out', fit:'Fit to view',
     intro:'Guess one of '+total+' countries as of 11 November 1444 in six attempts.',
-    unofficial:'An unofficial game inspired by Europa Universalis IV',
+    unofficial:$('#disclaimer').textContent,
     saved:'This browser saves your language, theme, and each mode’s progress and statistics.',
     unsaved:'Browser storage is unavailable. You may lose progress on reload.',
     steps:[
@@ -148,7 +151,10 @@ function placeholder(){
 }
 function translate(){
   document.documentElement.lang=lang;
-  document.title='1444 · '+t().title;
+  document.title=lang==='en'?pageTitle:'1444 · Угадайте государство по силуэту | Викторина EU4';
+  description.content=lang==='en'?pageDescription:
+    'Угадайте одно из '+total+' государств Europa Universalis IV по границам на 11 ноября 1444 года. Шесть попыток и четыре подсказки.'+
+    (schedule?' Решайте загадку дня или играйте в свободном режиме.':'');
   all('[data-i]').forEach(el=>el.textContent=t()[el.dataset.i]);
   $('#lang span').textContent=lang==='ru'?'EN':'RU';
   for(const [sel,key] of Object.entries({

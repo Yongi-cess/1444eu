@@ -4,9 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0e151d">
-<meta name="description" content="Guess the Europa Universalis IV country from its silhouette on 11 November 1444. Six guesses and four hints.">
+<title>1444 · Guess the Country | EU4 Silhouette Quiz</title>
+<meta name="description" content="Guess one of 665 Europa Universalis IV countries from its borders in 1444. Solve the daily puzzle in six guesses or play unlimited rounds with map hints.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://1444eu.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1444">
+<meta property="og:url" content="https://1444eu.com/">
+<meta property="og:title" content="1444 · Guess the Country | EU4 Silhouette Quiz">
+<meta property="og:description" content="Can you recognise a country from its borders in 1444? Try the daily Europa Universalis IV puzzle or play unlimited rounds.">
+<meta property="og:image" content="https://1444eu.com/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1444 — Guess the country. A gold compass rose on a dark world map.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1444 · Guess the Country | EU4 Silhouette Quiz">
+<meta name="twitter:description" content="Six guesses, four hints and 665 countries from Europa Universalis IV. Play the daily silhouette quiz or try free play.">
+<meta name="twitter:image" content="https://1444eu.com/preview.png">
+<meta name="twitter:image:alt" content="1444 — Guess the country. A gold compass rose on a dark world map.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e151d'/%3E%3Cg stroke='%23e4c185'%3E%3Ccircle cx='16' cy='16' r='11' fill='none'/%3E%3Cpath fill='%23e4c185' d='M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%230e151d'/%3E%3C/svg%3E">
-<title>1444 · Guess the country</title>
+<noscript><style>header nav,#game .chart,#hints,#answer,#game .foot{display:none}</style></noscript>
 <style>
 /* Shared by the game and both offline hint tables. */
 .score{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;
@@ -165,6 +183,8 @@ input::placeholder{color:var(--muted);opacity:.85}
 #storageWarning{font-size:13px;color:var(--error);margin:10px auto 0;text-align:center}
 .foot{gap:7px;justify-content:center;text-align:center;font-size:13px;color:var(--muted);padding:16px 0 0}
 .foot .ic{width:15px;height:17px}
+#disclaimer{width:min(90%,620px);margin:0 auto;padding:15px 0 22px;border-top:1px solid var(--line);
+ color:var(--muted);font-size:13px;line-height:1.55;text-align:center;text-wrap:balance}
 #log{margin-top:16px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 22% 12% 21%;align-items:center;gap:0}
 .headings{font-size:12px;color:var(--muted);padding:0 0 6px}
@@ -208,7 +228,7 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
 #rules li::marker{font-weight:bold;color:var(--gold)}
 #rules .action{width:100%}
 #saveState{border-top:1px solid var(--line);padding:13px 0 16px;font-size:13px;color:var(--muted)}
-.sources{margin:14px 0 0;text-align:center;color:var(--muted);font-size:12px}
+.sources{margin:14px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.55;text-wrap:balance}
 .sources a{color:inherit;text-underline-offset:2px}
 #stats{width:min(94vw,494px);font-variant-numeric:tabular-nums}
 #statsModes{margin-top:20px;background:color-mix(in srgb,var(--bg) 62%,var(--panel))}
@@ -303,6 +323,7 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  .score i{width:min(100%,52px);height:5px}
  .score span{line-height:1.1;min-width:0}
  #terrain{display:none}
+ #disclaimer{font-size:12px;padding:12px 0 18px}
 }
 @media(max-width:390px){
  nav{gap:4px}
@@ -417,7 +438,6 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
 </style>
 </head>
 <body>
-<noscript>Для игры включите JavaScript в браузере. Please enable JavaScript to play.</noscript>
 <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
   <g id="point" stroke="currentColor" stroke-width=".8">
     <path fill="currentColor" d="M0 -31L5 -5L0 0Z"/><path fill="var(--bg)" d="M0 -31L-5 -5L0 0Z"/>
@@ -472,7 +492,12 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  </div>
 </header>
 <main id="game">
- <h1 data-i="title"></h1>
+ <h1 data-i="title">Guess the country</h1>
+ <noscript>
+  <p>1444 is an unofficial Europa Universalis IV quiz. Identify a country from the outline of its territories on 11 November 1444.</p>
+  <p>You have six guesses. After each miss, the distance and direction point towards the hidden capital. The first four misses unlock extra hints.</p>
+  <p>Enable JavaScript to play. <span lang="ru">Для игры включите JavaScript в браузере.</span></p>
+ </noscript>
  <div id="dailyInfo" hidden>
   <time id="puzzleDate"></time>
   <span class="timer"><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><span data-i="until"></span><strong id="countdown" role="timer"></strong></span>
@@ -521,6 +546,7 @@ dialog::backdrop{background:#040b13cf;backdrop-filter:blur(5px)}
  <div class="foot"><svg class="ic"><use href="#pin"/></svg><span id="note"></span></div>
  <div id="storageWarning" role="status" hidden></div>
 </main>
+<footer id="disclaimer" data-i="unofficial">1444 is an independent fan project inspired by Europa Universalis IV. This site is not affiliated with or endorsed by Paradox Interactive AB.</footer>
 <dialog id="rules" aria-labelledby="ruleTitle">
  <div class="dialogBar"><h2 id="ruleTitle" data-i="rules"></h2><button class="roundBtn close"><svg class="ic"><use href="#cross"/></svg></button></div>
  <p id="intro" data-i="intro"></p>
@@ -1424,6 +1450,9 @@ const game = $('#game'), input = $('#guess'), list = $('#suggestions');
 const palette = ['#70c7ba','#e19976','#9e9ae4','#e3bc71','#7eb2e1','#d783a2','#9fc87b','#ce9cde','#66c4e0','#ea8275','#81c9a1','#c4c67d'];
 const compass = ['E','SE','S','SW','W','NW','N','NE'];
 const total=database.countries.length;
+const pageTitle=document.title;
+const description=document.querySelector('meta[name=description]');
+const pageDescription=description.content;
 const proximityLimit=database.rules.proximity_range_km;
 const session=Storage1444.open(database,palette);
 const schedule=database.matrix?Daily1444.create(database):null;
@@ -1463,7 +1492,7 @@ const text = {
     won:'Верно!', lost:'Попытки закончились', capital:'Столица', hit:'Угадано',
     light:'Светлая тема', dark:'Тёмная тема', zoomIn:'Увеличить', zoomOut:'Уменьшить', fit:'Вписать целиком',
     intro:'Угадайте одно из '+total+' государств на 11 ноября 1444 года за шесть попыток.',
-    unofficial:'Неофициальная игра по Europa Universalis IV',
+    unofficial:'«1444» — независимый фанатский проект по мотивам Europa Universalis IV. Сайт не связан с Paradox Interactive AB и не является официальным ресурсом компании.',
     saved:'Игра сохраняет прогресс и статистику каждого режима, язык и тему в этом браузере.',
     unsaved:'Сохранение недоступно. При обновлении страницы прогресс может пропасть.',
     steps:[
@@ -1504,7 +1533,7 @@ const text = {
     won:'Correct!', lost:'Out of guesses', capital:'Capital', hit:'Correct',
     light:'Light theme', dark:'Dark theme', zoomIn:'Zoom in', zoomOut:'Zoom out', fit:'Fit to view',
     intro:'Guess one of '+total+' countries as of 11 November 1444 in six attempts.',
-    unofficial:'An unofficial game inspired by Europa Universalis IV',
+    unofficial:$('#disclaimer').textContent,
     saved:'This browser saves your language, theme, and each mode’s progress and statistics.',
     unsaved:'Browser storage is unavailable. You may lose progress on reload.',
     steps:[
@@ -1567,7 +1596,10 @@ function placeholder(){
 }
 function translate(){
   document.documentElement.lang=lang;
-  document.title='1444 · '+t().title;
+  document.title=lang==='en'?pageTitle:'1444 · Угадайте государство по силуэту | Викторина EU4';
+  description.content=lang==='en'?pageDescription:
+    'Угадайте одно из '+total+' государств Europa Universalis IV по границам на 11 ноября 1444 года. Шесть попыток и четыре подсказки.'+
+    (schedule?' Решайте загадку дня или играйте в свободном режиме.':'');
   all('[data-i]').forEach(el=>el.textContent=t()[el.dataset.i]);
   $('#lang span').textContent=lang==='ru'?'EN':'RU';
   for(const [sel,key] of Object.entries({

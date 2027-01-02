@@ -15,11 +15,26 @@ python -m pip install -r requirements.txt
 python -B tools/build_game.py --site
 ```
 
-Файл `dist/index.html` и архив `1444-site.zip` создаются локально. После изменений игры включайте пересобранный `game.html` в коммит. Подробнее о [сборке и проверках](#сборка-игры-на-665-стран).
+Сборка создаёт каталог `dist/` и архив `1444-site.zip` с четырьмя файлами. После изменений игры включайте пересобранный `game.html` в коммит. Подробнее о [сборке и проверках](#сборка-игры-на-665-стран).
 
-При каждом обновлении `main` [GitHub Actions](https://github.com/Yongi-cess/1444eu/actions/workflows/release.yml) собирает игру заново, сравнивает её с `game.html` в коммите и запускает тесты. Если они проходят, на сайт отправляется только эта страница. Время последней публикации и результат проверки HTTPS доступны в журнале запуска. Для повторной публикации текущего `main` выберите **Run workflow**. Изменения в `develop` на сайт не попадают.
+При каждом обновлении `main` [GitHub Actions](https://github.com/Yongi-cess/1444eu/actions/workflows/release.yml) собирает игру заново, сравнивает её с `game.html` в коммите и запускает тесты. После успешных проверок публикуются игра и три файла из `site/`. В журнале запуска видны результаты проверки каждого адреса по HTTPS. Для повторной публикации текущего `main` выберите **Run workflow**. Изменения в `develop` на сайт не попадают.
 
 [Раунд на компьютере](game-preview.png) · [На телефоне](game-mobile.png) · [Страна дня](game-daily.png) · [Карта после раунда](game-world.png) · [Ранний прототип](game-10-preview.png)
+
+## Поиск и предпросмотр ссылок
+
+| Файл выпуска | Источник и назначение |
+|---|---|
+| `index.html` | [Автономная игра](game.html) с [метаданными](tools/seo.html) для поиска и социальных сетей |
+| `robots.txt` | [Правила обхода](site/robots.txt) и адрес карты сайта |
+| `sitemap.xml` | [Карта сайта](site/sitemap.xml) с одним адресом `https://1444eu.com/` |
+| `preview.png` | [Карточка ссылки](site/preview.png) размером 1200 × 630 пикселей |
+
+У режимов `#daily` и `#free` один [канонический адрес](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls). Заголовок, описание и [Open Graph](https://ogp.me/) встроены в исходную страницу на английском. При выборе русского языка заголовок и описание вкладки меняются вместе с интерфейсом. Без JavaScript видны правила и приглашение включить игру.
+
+Для обновления карточки запустите `node tools/render_preview.cjs` с Playwright, затем пересоберите игру с `--site`. В репозиторий входит готовый PNG. Генератор рисует розу ветров и береговую линию мира без данных о загадке дня. Для игры офлайн достаточно одного `game.html`.
+
+Перед первым выпуском с SEO администратор обновляет серверную копию [обработчика публикации](deploy/publish.py) до версии с командой `publish-site`. При неудачной проверке на сервере обработчик восстанавливает предыдущие файлы, в том числе при переходе с однофайловой версии.
 
 ## Галерея всех государств
 
@@ -185,6 +200,8 @@ node tools/test_game_all.cjs
 node tools/test_daily.cjs
 node tools/test_stats.cjs
 node tools/test_world.cjs
+node tools/test_seo.cjs
+python -B deploy/test_publish.py
 python -B -m unittest tools.test_site tools.test_world
 node tools/test_site.cjs
 ```

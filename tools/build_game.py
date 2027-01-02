@@ -3,10 +3,10 @@ import argparse
 import json
 import re
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
 
 from generate_hints import DEFAULT, compact, embed_proximity, page_data
 from hints import PROXIMITY_RANGE_KM
+from site_bundle import package_site
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -15,6 +15,12 @@ def render_game(database, shapes):
     """The prototype and full game share the same interface and round logic."""
     html = (TOOLS / "game.html").read_text("utf-8")
     html = embed_proximity(html)
+    if "matrix" in database:
+        metadata = (TOOLS / "seo.html").read_text("utf-8").replace("{{COUNT}}", str(len(database["countries"])))
+    else:
+        metadata = ('<title>1444 · Guess the country</title>\n<meta name="robots" content="noindex">\n'
+                    '<meta name="description" content="Practise the EU4 silhouette quiz with ten countries.">')
+    html = html.replace("<!--SEARCH-->", metadata.strip())
     # The unbuilt template redirects to the game when opened directly.
     html = re.sub(r"/\*PREVIEW\*/.*?/\*END_PREVIEW\*/", "", html, flags=re.DOTALL)
     for marker, filename in (("/*STYLE*/", "game.css"), ("/*RULES*/", "round.js"),
@@ -30,17 +36,6 @@ def render_game(database, shapes):
             raise ValueError(f"Check game template marker {marker}")
         html = html.replace(marker, compact(value).replace("<", "\\u003c"))
     return html
-
-
-def package_site(output):
-    """Include only the generated page, even if dist/ also contains user files."""
-    index = output.parent / "dist" / "index.html"
-    archive = output.parent / "1444-site.zip"
-    index.parent.mkdir(exist_ok=True)
-    index.write_bytes(output.read_bytes())
-    with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
-        bundle.write(index, arcname="index.html")
-    print(f"Static site: {index}\nUpload archive: {archive}")
 
 
 def world_data(folder, report, db, shapes):
